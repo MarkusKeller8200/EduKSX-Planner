@@ -1,6 +1,6 @@
 # Projektstart – EduKSX-Planner
 
-Stand: 2026-12-24 · Status: **OFFEN** – Grundgerüst erst nach Bestätigung durch Projektverantwortliche:r
+Stand: 2026-12-24 · Status: **BESCHLOSSEN** – Auftrag zur Umsetzung durch Projektverantwortliche:r vom 2026-12-24
 
 Steckbrief aus der Start-Checkliste (`start.py --ziel …` im GitHub-Blueprint). Er ist die Grundlage für das Grundgerüst
 und für die Konfiguration in `.github/blueprint.toml`. Änderungen hier festhalten und `start.py` erneut ausführen.
@@ -75,19 +75,19 @@ abgestimmt (Status je Punkt: BESCHLOSSEN, EMPFOHLEN, OFFEN, ZU PRÜFEN):
 
 | Punkt        | Vorschlag                                                                                         | Status |
 | ------------ | ------------------------------------------------------------------------------------------------- | ------ |
-| Technik      | PHP, JavaScript / TypeScript · Laravel 13 mit Inertia, React, TypeScript, Tailwind und @eduksx/ui | OFFEN  |
-| Ordner       | Quellcode, `tests/`, `docs/`                                                                      | OFFEN  |
-| Prüfungen    | `composer ci:check` (Workflow «pruefungen»)                                                       | OFFEN  |
-| Version      | `VERSION` mit 0.1.0                                                                               | OFFEN  |
-| Auslieferung | Server                                                                                            | OFFEN  |
+| Technik      | PHP, JavaScript / TypeScript · Laravel 13 mit Inertia, React, TypeScript, Tailwind und @eduksx/ui | Im Test |
+| Ordner       | Quellcode, `tests/`, `docs/`                                                                      | Im Test |
+| Prüfungen    | `composer ci:check` (Workflow «ci»)                                                       | Im Test |
+| Version      | `VERSION` mit 0.1.0                                                                               | Im Test |
+| Auslieferung | Server                                                                                            | Im Test |
 
 ## Erster Meilenstein: 0.1.0 – Jahreskalender
 
-- [ ] Grundgerüst nach Modulvorlage
-- [ ] Jahreskalender mit Zeitregeln und Ferienregel
-- [ ] Schuljahre, Ferien und schulfreie Tage
-- [ ] Ansichten Zeitleiste, Monat, Woche, Liste, Quartale
-- [ ] API, Ereignisse und iCalendar-Abo
+- [ ] Grundgerüst nach Modulvorlage – Im Test
+- [ ] Jahreskalender mit Zeitregeln und Ferienregel – Im Test
+- [ ] Schuljahre, Ferien und schulfreie Tage – Im Test
+- [ ] Ansichten Zeitleiste, Monat, Woche, Liste, Quartale – Im Test
+- [ ] API, Ereignisse und iCalendar-Abo – Im Test
 - [ ] Lokales Deployment im Docker
 
 Diese Punkte werden nach Bestätigung als Issues mit Testliste angelegt (vom Blueprint aus:

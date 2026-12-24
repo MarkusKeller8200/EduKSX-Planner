@@ -1,0 +1,148 @@
+name: ci
+
+# Prüfungen wie EduKSX-Registry: PHP 8.5, Node 26 und PostgreSQL 18 (KONZEPT-STACK ST2, ST6). Ersetzt den Workflow
+# «pruefungen» des Blueprints, weil die Runner kein PHP 8.5 mitbringen ([ci] aktiv = false in .github/blueprint.toml).
+# Der Workflow läuft immer (kein paths-ignore): «ci» ist Pflichtprüfung des Rulesets, und ein ausbleibender Lauf würde
+# den Merge blockieren. Bei reinen Doku-Änderungen überspringt «aenderungen» die Prüfungen; übersprungene Jobs gelten
+# als bestanden. Entwürfe prüfen ohne Docker-Image; «Bereit zur Prüfung» und main prüfen alles.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Nur Dokumentation geändert? Gleiche Regeln wie der Workflow «pruefungen» des Blueprints (ci_plan.py).
+  aenderungen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      nur_doku: ${{ steps.p.outputs.nur_doku }}
+      voll: ${{ steps.p.outputs.voll }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: p
+        name: Nur Dokumentation geändert?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/blueprint/ci_plan.py nur-doku
+
+  ci:
+    needs: aenderungen
+    # !cancelled(): scheitert «aenderungen», läuft die Prüfung trotzdem (kein stilles Überspringen)
+    if: ${{ !cancelled() && needs.aenderungen.outputs.nur_doku != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: planner
+          POSTGRES_PASSWORD: planner # nur für diesen Lauf, von aussen nicht erreichbar
+          POSTGRES_DB: planner
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U planner" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: planner
+      DB_PASSWORD: planner
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Tags für Version und Release-Prüfung
+
+      - name: PHP 8.5
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql
+          tools: composer:v2
+          coverage: none
+
+      - name: Node 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Zwischenspeicher Composer und npm
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/composer
+            ~/.npm
+          key: deps-${{ runner.os }}-${{ hashFiles('composer.lock', 'package-lock.json') }}
+          restore-keys: |
+            deps-${{ runner.os }}-
+
+      - name: Testdatenbank anlegen
+        run: psql -h 127.0.0.1 -U planner -d planner -c 'create database planner_test'
+        env:
+          PGPASSWORD: planner
+
+      - name: Anwendung einrichten
+        run: composer setup
+
+      - name: Bekannte Lücken in Abhängigkeiten
+        # scheitert ab Stufe «hoch»; begründete Ausnahmen in composer.json (config.audit.ignore) dokumentieren
+        run: |
+          composer audit --no-dev --ignore-severity=low --ignore-severity=medium --abandoned=report
+          npm audit --omit=dev --audit-level=high
+
+      - name: Version und CHANGELOG prüfen
+        run: python3 .github/blueprint/release.py check
+
+      - name: OpenAPI-Linter mit Regelsatz eduksx
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint openapi/planner-v1.json --ruleset vendor/eduksx/core/resources/spectral/eduksx.yaml --fail-severity=warn
+
+      - name: composer ci:check
+        run: composer ci:check
+
+  # Produktions-Image bauen und mit leerer Datenbank starten: Migration, Startseite, Anlegen des ersten Kontos.
+  image:
+    needs: aenderungen
+    if: ${{ !cancelled() && needs.aenderungen.outputs.nur_doku != 'true' && needs.aenderungen.outputs.voll != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image bauen
+        run: docker build --build-arg "PLANNER_BUILD=$GITHUB_SHA" --tag eduksx-planner:ci .
+
+      - name: Starten und prüfen
+        run: |
+          docker network create planner
+          docker run --detach --name db --network planner --env POSTGRES_USER=planner --env POSTGRES_PASSWORD=planner postgres:18
+          docker run --detach --name app --network planner --publish 127.0.0.1:8080:80 \
+            --env APP_ENV=dev --env EDUKSX_AUTH_LOCAL=true --env DB_HOST=db --env DB_PASSWORD=planner eduksx-planner:ci
+          for i in $(seq 1 90); do
+            [ "$(docker inspect --format '{{.State.Health.Status}}' app)" = healthy ] && break
+            sleep 1
+          done
+          curl --fail --silent --show-error http://127.0.0.1:8080/version.json
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/anmelden
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/lizenzen
+          docker exec --user www-data app php artisan planner:konto-anlegen probe@schule.example Probe > /dev/null
+          docker exec --user www-data app php artisan planner:demo
+
+      - name: Protokoll bei Fehler
+        if: failure()
+        run: docker logs app

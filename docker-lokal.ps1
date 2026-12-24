@@ -8,7 +8,7 @@
     .\docker-lokal.ps1 -PullRequest 12 -AufGitHubMergen   dazu den Pull Request auf GitHub mergen, sobald die App läuft
     .\docker-lokal.ps1 -Branch mein-zweig           main und ein anderer Branch
     .\docker-lokal.ps1 -Demo                        leere Instanz mit erfundenen Terminen füllen
-    .\docker-lokal.ps1 -Port 4191                   anderer Port, wenn 4190 belegt ist
+    .\docker-lokal.ps1 -Port 4201                   anderer Port, wenn 4200 belegt ist
     .\docker-lokal.ps1 -OhneBrowser
 
   Ohne -AufGitHubMergen ändert das Skript auf GitHub nichts. Der Checkout liegt in einer eigenen Kopie
@@ -22,7 +22,7 @@ param(
     [Parameter(ParameterSetName = 'PullRequest')][switch]$AufGitHubMergen,
     [Parameter(ParameterSetName = 'Branch', Mandatory = $true)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._/-]*$')][string]$Branch,
     [switch]$Demo,
-    [ValidateRange(1024, 65535)][int]$Port = 4190,
+    [ValidateRange(1024, 65535)][int]$Port = 4200,
     [string]$Konto = 'admin@schule.example',
     [switch]$OhneBrowser
 )
@@ -133,11 +133,11 @@ try {
     & docker run --detach --name $Name --restart unless-stopped --init --network $Netz `
         --security-opt no-new-privileges:true `
         --publish "127.0.0.1:${Port}:80" --volume "${VolumeDaten}:/var/www/html/storage" `
-        --env APP_ENV=local --env APP_STUFE=dev --env "APP_URL=http://localhost:$Port" --env SESSION_SECURE_COOKIE=false `
+        --env APP_ENV=dev --env APP_STUFE=dev --env EDUKSX_AUTH_LOCAL=true --env "APP_URL=http://localhost:$Port" --env SESSION_SECURE_COOKIE=false `
         --env "DB_HOST=$NameDb" --env DB_DATABASE=planner --env DB_USERNAME=planner --env DB_PASSWORD $Abbild
     if ($LASTEXITCODE -ne 0) {
         if (Container $Name) { & docker rm --force $Name | Out-Null }
-        throw "Der Container startet nicht. Ist Port $Port belegt? Dann zum Beispiel -Port 4191 verwenden."
+        throw "Der Container startet nicht. Ist Port $Port belegt? Dann zum Beispiel -Port 4201 verwenden."
     }
 }
 finally {

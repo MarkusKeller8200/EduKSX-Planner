@@ -1,38 +1,45 @@
 # Übergabe an einen neuen Chat – EduKSX-Planner
 
-Stand: **JJJJ-MM-TT (hh:mm)** – ein Satz zum Stand (letztes Release, laufender Meilenstein, was im Beta-Test ist).
+Stand: **2026-12-24** – Modul `planner` umgesetzt, Pull Request offen, kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Start nächster Chat (Übergabe JJJJ-MM-TT, hh:mm)
+## Start nächster Chat (Übergabe 2026-12-24)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende `KONZEPT-*.md`.
 
 **Stand Code und CI**
 
-- `main` = `abc1234` (kurz, was der letzte Commit war). Arbeitsbaum sauber? CI auf `main` grün?
-- Letztes Release **v0.1.0** (Datum). Release in Arbeit? Nächstes nur auf ausdrückliche Freigabe.
-- Prüfen: `composer ci:check` (Anzahl Tests, Dauer); weitere Prüfungen mit Befehl.
+- Das Modul liegt auf dem Branch `claude/project-thread-94scuo`; bis zum Merge enthält `main` nur die Konzepte.
+- Noch kein Release. Nächstes nur auf ausdrückliche Freigabe.
+- Prüfen: `composer ci:check`; lokal testen mit `docker-lokal.ps1` (DEPLOY.md).
 
 **Offene Issues und ihr Status**
 
-| Issue | Meilenstein   | Status         | Inhalt / Testliste                                               |
-| ----- | ------------- | -------------- | ---------------------------------------------------------------- |
-| #1    | 0.2.0 – Thema | `_3 Beta-Test` | was zu testen ist                                                |
-| #2    | Funktionen    | `_1 bereit`    | **nicht umgesetzt** – erst auf Wort von Projektverantwortliche:r |
+| Issue | Meilenstein | Status | Inhalt |
+| --- | --- | --- | --- |
+| #3 | 0.1.0 – Jahreskalender | Offen (`triage`) | DSFA bzw. Vorabkontrolle klären |
+| #4 | 0.1.0 – Jahreskalender | Offen (`triage`) | Passkey und OIDC |
+| #5 | 0.1.0 – Jahreskalender | Offen (`triage`) | Mandantentrennung in der Datenbank |
+| #6 | 0.1.0 – Jahreskalender | Offen (`triage`) | Aufbewahrungsfristen |
+| #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
-**Aufgaben für die nächste Version** (aus Chats; je ein Issue mit `triage` im Meilenstein der nächsten Version)
+**Von Hand durch Projektverantwortliche:r**
 
-- #n – Kurztext (oder «keine»)
-
-**Abgelegte Dateien aus Chats:** `docs/plan/…`, `docs/berichte/…`, `docs/entscheide/…`, `docs/pruefung/…` (oder «keine»)
+| Punkt | Status |
+| --- | --- |
+| Nach dem Merge: Secret `BLUEPRINT_ADMIN_TOKEN` eintragen und Workflow «Einstellungen anwenden» starten (Rulesets, Topics, Pages, Dependabot) | Offen |
+| PL7 (eine Anwendung, zwei Schemas) und PL8 (Checkliste am Termin) bestätigen oder ändern | Offen |
 
 **Hinweise für die Arbeit**
 
-- Werkzeuge, Testdaten, Stolpersteine (z. B. Cache, Zugänge, was nur von Hand geht).
+- Tests laufen nur mit PostgreSQL, nicht mit SQLite. Vor den Tests `npm run build` ausführen.
+- Core überschreibt Konfiguration nur auf der obersten Ebene: Wer in `config/eduksx.php` einen Schlüssel setzt, setzt ihn ganz.
+- `docs/ROLLEN-RECHTE.md` und `docs/LIZENZEN.md` sind erzeugt, nicht von Hand ändern.
+- Neue Seiten gehören in `resources/js/lib/nav.tsx`, sonst schlägt `SitemapTest` fehl.
 
 **Arbeitsregeln** (siehe AGENTS.md)
 
@@ -46,11 +53,14 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
-### Sitzung JJJJ-MM-TT (hh:mm–) – Thema
+### Sitzung 2026-12-24 – Modul planner
 
-- …
+- Blueprint angewendet, Modul `planner` nach Konzept und Prototyp umgesetzt, Docker-Image und Skript erstellt.
+- Offen: siehe Tabellen oben.
 
 ## Entscheide
 
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
+
+- 2026-12-24 (vorläufig, Annahme der Umsetzung): PL7 eine Anwendung mit zwei Schemas, PL8 Checkliste am Termin.

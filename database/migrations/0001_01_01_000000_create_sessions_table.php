@@ -4,11 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-| Sitzungen der Oberfläche. Keine Tabelle «users»: Konten führt EduKSX-Ident (OIDC); registry speichert nur die
-| Personenreferenz aus Core (ENTWURF-DATENMODELL W1). Fachtabellen folgen mit dem Konzept, STRICT über
-| EduKSX\Core\Database\StrictSchema (DB-Standard A4).
-*/
+// Sitzungen der Oberfläche; die Tabelle «users» folgt mit den Konten.
 return new class extends Migration
 {
     public function up(): void

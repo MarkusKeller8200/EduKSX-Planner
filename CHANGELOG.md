@@ -5,3 +5,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 **Unveröffentlicht**; `python3 .github/blueprint/release.py set X.Y.Z --commit` macht daraus eine Version.
 
 ## [Unveröffentlicht]
+
+### Neu
+
+- Jahreskalender mit Zeitregeln: Datum, Zeitraum, Kalenderwoche, Quartal, Schuljahr, Ferien, Semester, Trimester und
+  wiederkehrende Termine; Feiertage im Kanton Zürich und Ferienregel sind eingerechnet.
+- Ansichten Zeitleiste, Jahr, Monat, Woche, Tag, Liste und Quartale mit Filtern nach Bereich, Rolle, Art, Quelle und Regel.
+- Übersicht mit überfälligen und kommenden Terminen, «erledigt» je Vorkommen und Teilaufgaben als Checkliste.
+- Schuljahre mit Semestern, Ferien und freien Tagen, Vorschlag aus dem Vorjahr und Anzahl Schultage.
+- Export als ICS und persönliche Kalender-Abos je Rolle.
+- REST-API für andere Module mit Servicekonten, Fristen anderer Module und Ereignisse bei Änderungen.
+- Lokale Konten mit zweitem Faktor, drei Rollen, Kataloge, Einstellungen und Papierkorb.
+- Docker-Image und Skript `docker-lokal.ps1` für den Betrieb auf dem eigenen Rechner.

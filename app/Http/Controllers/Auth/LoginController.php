@@ -13,6 +13,7 @@ use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -70,11 +71,10 @@ class LoginController extends Controller
             : redirect()->route('two-factor.setup');
     }
 
+    /** Zwischengespeichert: Ein neuer Hash je Anfrage würde die Antwort ohne Konto messbar verlangsamen. */
     private static function dummyHash(): string
     {
-        static $hash = null;
-
-        return $hash ??= Hash::make(bin2hex(random_bytes(16)));
+        return Cache::rememberForever('login.vergleich.'.config('hashing.bcrypt.rounds'), fn (): string => Hash::make(bin2hex(random_bytes(16))));
     }
 
     public function destroy(Request $request): RedirectResponse
