@@ -1,0 +1,3017 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EduKSX-Planner",
+    "version": "1.0.0",
+    "description": "Termine, Vorkommen, Ferien, Arbeits- und Schultage des Jahreskalenders. Zugang mit dem Token eines Servicekontos; jede Operation nennt den nötigen Scope. Tage gelten in der Zeitzone Europe/Zurich.",
+    "contact": {
+      "name": "EduKSX-Planner",
+      "url": "https://github.com/MarkusKeller8200/EduKSX-Planner"
+    },
+    "license": {
+      "name": "AGPL-3.0-or-later",
+      "identifier": "AGPL-3.0-or-later"
+    },
+    "x-eduksx-module": "planner",
+    "x-eduksx-api-standard": "1.3"
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "diese Instanz"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Termine",
+      "description": "Termine und ihre Vorkommen"
+    },
+    {
+      "name": "Schuljahr",
+      "description": "Ferien und Schultage"
+    },
+    {
+      "name": "Fristen",
+      "description": "Fristen anderer Module"
+    }
+  ],
+  "paths": {
+    "/v1/org/calendar-events": {
+      "get": {
+        "operationId": "listCalendarEvents",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Termine",
+        "description": "Termine.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Area"
+          },
+          {
+            "$ref": "#/components/parameters/Role"
+          },
+          {
+            "$ref": "#/components/parameters/Source"
+          },
+          {
+            "$ref": "#/components/parameters/Type"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Termine",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CalendarEvent"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CursorMeta"
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "https://planner.example/api/v1/org/calendar-events?cursor=eyJjIjp7fX0"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCalendarEvent",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Termin anlegen",
+        "description": "Termin anlegen.",
+        "x-eduksx-ability": "planner:calendar.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "angelegt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CalendarEvent"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "description": "Stand des Objekts",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"0194a000-0000-7000-8000-000000000001.1\""
+              },
+              "Location": {
+                "description": "Adresse des Termins",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/api/v1/org/calendar-events/0194a000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/calendar-events/export": {
+      "get": {
+        "operationId": "exportCalendar",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Vorkommen als iCalendar",
+        "description": "Höchstens 800 Tage. Notizen sind nicht enthalten.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/Until"
+          },
+          {
+            "$ref": "#/components/parameters/Area"
+          },
+          {
+            "$ref": "#/components/parameters/Role"
+          },
+          {
+            "$ref": "#/components/parameters/Source"
+          },
+          {
+            "$ref": "#/components/parameters/Type"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "iCalendar-Datei",
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/calendar-events/{calendar_event}": {
+      "get": {
+        "operationId": "getCalendarEvent",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Termin",
+        "description": "Termin.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Termin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CalendarEvent"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "description": "Stand des Objekts",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"0194a000-0000-7000-8000-000000000001.1\""
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateCalendarEvent",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Termin ändern",
+        "description": "Termin ändern.",
+        "x-eduksx-ability": "planner:calendar.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "geändert",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CalendarEvent"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "description": "Stand des Objekts",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"0194a000-0000-7000-8000-000000000001.1\""
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteCalendarEvent",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Termin in den Papierkorb legen",
+        "description": "Termin in den Papierkorb legen.",
+        "x-eduksx-ability": "planner:calendar.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "gelöscht"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/calendar-events/{calendar_event}/completion": {
+      "put": {
+        "operationId": "completeOccurrence",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Vorkommen oder Teilaufgabe als erledigt vermerken",
+        "description": "Wiederholen ist ohne Wirkung.",
+        "x-eduksx-ability": "planner:completions.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Completion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "vermerkt"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "reopenOccurrence",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Erledigt-Vermerk entfernen",
+        "description": "Erledigt-Vermerk entfernen.",
+        "x-eduksx-ability": "planner:completions.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          },
+          {
+            "name": "occurrence_on",
+            "in": "query",
+            "required": true,
+            "description": "geplanter Tag",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2027-02-15"
+          },
+          {
+            "name": "calendar_event_task_id",
+            "in": "query",
+            "required": false,
+            "description": "Teilaufgabe; leer = ganzer Termin",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0194a000-0000-7000-8000-000000000001"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "entfernt oder nicht vorhanden"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/calendar-occurrences": {
+      "get": {
+        "operationId": "listOccurrences",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Vorkommen in einem Zeitraum",
+        "description": "Höchstens 400 Tage je Anfrage. Verschobene Vorkommen stehen am tatsächlichen Tag.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/Until"
+          },
+          {
+            "$ref": "#/components/parameters/Area"
+          },
+          {
+            "$ref": "#/components/parameters/Role"
+          },
+          {
+            "$ref": "#/components/parameters/Source"
+          },
+          {
+            "$ref": "#/components/parameters/Type"
+          },
+          {
+            "name": "only_open",
+            "in": "query",
+            "required": false,
+            "description": "ohne erledigte und vergangene",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vorkommen nach Datum",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Occurrence"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PeriodMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/calendar-catalogs": {
+      "get": {
+        "operationId": "listCalendarCatalogs",
+        "tags": [
+          "Termine"
+        ],
+        "summary": "Bereiche, Rollen und Quellen",
+        "description": "Bereiche, Rollen und Quellen.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kataloge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "areas",
+                        "roles",
+                        "sources"
+                      ],
+                      "properties": {
+                        "areas": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogEntry"
+                          }
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogEntry"
+                          }
+                        },
+                        "sources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogEntry"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/school-years": {
+      "get": {
+        "operationId": "listSchoolYears",
+        "tags": [
+          "Schuljahr"
+        ],
+        "summary": "Schuljahre mit Semestern",
+        "description": "Schuljahre mit Semestern.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Schuljahre",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SchoolYear"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CursorMeta"
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "https://planner.example/api/v1/org/calendar-events?cursor=eyJjIjp7fX0"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/school-holidays": {
+      "get": {
+        "operationId": "listSchoolHolidays",
+        "tags": [
+          "Schuljahr"
+        ],
+        "summary": "Ferien, freie Tage und Feiertage",
+        "description": "Höchstens 800 Tage. Feiertage des Kantons Zürich sind berechnet.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/Until"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Einträge, die den Zeitraum berühren",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SchoolHoliday"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PeriodMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/school-days": {
+      "get": {
+        "operationId": "listSchoolDays",
+        "tags": [
+          "Schuljahr"
+        ],
+        "summary": "Arbeits- und Schultage",
+        "description": "Höchstens 400 Tage.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/Until"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "jeder Tag des Zeitraums",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SchoolDay"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PeriodMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/external-deadlines": {
+      "get": {
+        "operationId": "listExternalDeadlines",
+        "tags": [
+          "Fristen"
+        ],
+        "summary": "Fristen anderer Module",
+        "description": "Fristen anderer Module.",
+        "x-eduksx-ability": "planner:calendar.read",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "name": "module",
+            "in": "query",
+            "required": false,
+            "description": "nur dieses Modul",
+            "schema": {
+              "type": "string"
+            },
+            "example": "flow"
+          },
+          {
+            "name": "calendar_event_id",
+            "in": "query",
+            "required": false,
+            "description": "nur zu diesem Termin",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0194a000-0000-7000-8000-000000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fristen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Deadline"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CursorMeta"
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "https://planner.example/api/v1/org/calendar-events?cursor=eyJjIjp7fX0"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/org/external-deadlines/{module}/{reference}": {
+      "put": {
+        "operationId": "putExternalDeadline",
+        "tags": [
+          "Fristen"
+        ],
+        "summary": "Frist melden oder ändern",
+        "description": "Neue Fristen antworten mit 201. Wiederholen ist ohne Wirkung.",
+        "x-eduksx-ability": "planner:deadlines.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Module"
+          },
+          {
+            "$ref": "#/components/parameters/Reference"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeadlineInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "geändert",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Deadline"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "201": {
+            "description": "angelegt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Deadline"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteExternalDeadline",
+        "tags": [
+          "Fristen"
+        ],
+        "summary": "Frist entfernen",
+        "description": "Frist entfernen.",
+        "x-eduksx-ability": "planner:deadlines.write",
+        "security": [
+          {
+            "serviceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Module"
+          },
+          {
+            "$ref": "#/components/parameters/Reference"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "entfernt"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token eines Servicekontos (planner_sa_…)"
+      }
+    },
+    "parameters": {
+      "From": {
+        "name": "from",
+        "in": "query",
+        "required": true,
+        "description": "erster Tag",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-01-01"
+      },
+      "Until": {
+        "name": "until",
+        "in": "query",
+        "required": true,
+        "description": "letzter Tag",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "example": "2027-12-31"
+      },
+      "Area": {
+        "name": "calendar_area_id",
+        "in": "query",
+        "required": false,
+        "description": "nur dieser Bereich",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "example": "0194a000-0000-7000-8000-000000000001"
+      },
+      "Role": {
+        "name": "calendar_role_id",
+        "in": "query",
+        "required": false,
+        "description": "nur mit Beteiligung dieser Rolle",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "example": "0194a000-0000-7000-8000-000000000001"
+      },
+      "Source": {
+        "name": "calendar_source_id",
+        "in": "query",
+        "required": false,
+        "description": "nur diese Quelle",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "example": "0194a000-0000-7000-8000-000000000001"
+      },
+      "Type": {
+        "name": "event_type",
+        "in": "query",
+        "required": false,
+        "description": "nur diese Art",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "task",
+            "deadline",
+            "meeting",
+            "convention",
+            "occasion",
+            "special_week"
+          ]
+        },
+        "example": "deadline"
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Einträge je Seite",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "example": 50
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "next_cursor der letzten Seite",
+        "schema": {
+          "type": "string"
+        },
+        "example": "eyJjIjp7fX0"
+      },
+      "EventId": {
+        "name": "calendar_event",
+        "in": "path",
+        "required": true,
+        "description": "ID des Termins",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "example": "0194a000-0000-7000-8000-000000000001"
+      },
+      "IfMatch": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "ETag des gelesenen Stands",
+        "schema": {
+          "type": "string"
+        },
+        "example": "\"0194a000-0000-7000-8000-000000000001.1\""
+      },
+      "Module": {
+        "name": "module",
+        "in": "path",
+        "required": true,
+        "description": "Schlüssel des Moduls, das die Frist führt",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,39}$"
+        },
+        "example": "flow"
+      },
+      "Reference": {
+        "name": "reference",
+        "in": "path",
+        "required": true,
+        "description": "Kennung der Frist in diesem Modul",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+        },
+        "example": "run-17.step-3"
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Token fehlt oder ist ungültig",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Dem Token fehlt der Scope",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "nicht gefunden",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Invalid": {
+        "description": "ungültige Angaben",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "PreconditionFailed": {
+        "description": "Das Objekt wurde inzwischen geändert",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "PreconditionRequired": {
+        "description": "If-Match fehlt",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "TooMany": {
+        "description": "Abruflimit erreicht",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "TimeRule": {
+        "type": "object",
+        "description": "Zeitregel. Welche Felder gelten, bestimmt `type`: date (date), range (from, until), week (week), quarter (quarter), anchor (anchor, offset, unit), section (section, at, offset), monthly (day), weekly (weekday); die übrigen Arten haben keine weiteren Felder.",
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "anchor",
+            "anchor": "school_year_end",
+            "offset": -2,
+            "unit": "months"
+          }
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "date",
+              "range",
+              "week",
+              "quarter",
+              "anchor",
+              "section",
+              "monthly",
+              "weekly",
+              "daily",
+              "weekdays",
+              "weekend",
+              "workdays",
+              "school_days"
+            ],
+            "examples": [
+              "date"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-1][0-9]-[0-3][0-9]$",
+            "description": "Monat und Tag",
+            "examples": [
+              "02-15"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "examples": [
+              "11-01"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "examples": [
+              "03-31"
+            ]
+          },
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 53,
+            "examples": [
+              22
+            ]
+          },
+          "quarter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "examples": [
+              4
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "school_year_changeover",
+              "school_year_start",
+              "first_semester_end",
+              "second_semester_start",
+              "semester_end",
+              "school_year_end",
+              "autumn_holidays_start",
+              "autumn_holidays_end",
+              "christmas_holidays_start",
+              "christmas_holidays_end",
+              "sports_holidays_start",
+              "sports_holidays_end",
+              "spring_holidays_start",
+              "spring_holidays_end",
+              "summer_holidays_start",
+              "summer_holidays_end"
+            ],
+            "examples": [
+              "school_year_end"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": -730,
+            "maximum": 730,
+            "description": "negativ = davor",
+            "examples": [
+              -2
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "days",
+              "weeks",
+              "months"
+            ],
+            "examples": [
+              "months"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "semester",
+              "quarter",
+              "trimester"
+            ],
+            "examples": [
+              "semester"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end",
+              "whole"
+            ],
+            "examples": [
+              "end"
+            ]
+          },
+          "day": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31
+              },
+              {
+                "type": "string",
+                "const": "last"
+              }
+            ],
+            "examples": [
+              "last"
+            ]
+          },
+          "weekday": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "1 = Montag",
+            "examples": [
+              2
+            ]
+          }
+        }
+      },
+      "CalendarEventInput": {
+        "type": "object",
+        "required": [
+          "event_type",
+          "title",
+          "calendar_area_id",
+          "time_rule"
+        ],
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "deadline",
+              "meeting",
+              "convention",
+              "occasion",
+              "special_week"
+            ],
+            "examples": [
+              "deadline"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "Stellenplan einreichen"
+            ]
+          },
+          "calendar_area_id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "calendar_source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "time_rule": {
+            "$ref": "#/components/schemas/TimeRule"
+          },
+          "only_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "nur in diesem Jahr; nur bei Regeln «einmal im Jahr»",
+            "examples": [
+              2027
+            ]
+          },
+          "every_years": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 2,
+            "maximum": 20,
+            "examples": [
+              4
+            ]
+          },
+          "cycle_start_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              2027
+            ]
+          },
+          "holiday_rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "before",
+              "after",
+              "skip",
+              null
+            ],
+            "description": "wenn der Termin auf einen freien Tag fällt; leer = beibehalten",
+            "examples": [
+              "before"
+            ]
+          },
+          "starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "09:00"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "10:30"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120,
+            "examples": [
+              "Aula"
+            ]
+          },
+          "flow_template_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "examples": [
+              "stellenplanung"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000,
+            "examples": [
+              "Entwurf mit der Verwaltung abstimmen"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "calendar_role_id",
+                "participation"
+              ],
+              "properties": {
+                "calendar_role_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "participation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "E",
+                      "V",
+                      "M"
+                    ]
+                  },
+                  "minItems": 1,
+                  "description": "A ausführend, E entscheidend, V verantwortlich, M mitwirkend",
+                  "examples": [
+                    [
+                      "A",
+                      "V"
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "examples": [
+                    "Schülerzahlen übernehmen"
+                  ]
+                }
+              }
+            }
+          },
+          "participants": {
+            "type": "array",
+            "description": "Klassen und Gruppen, nie einzelne Lernende",
+            "items": {
+              "type": "object",
+              "required": [
+                "participant_type",
+                "label"
+              ],
+              "properties": {
+                "participant_type": {
+                  "type": "string",
+                  "enum": [
+                    "class",
+                    "level",
+                    "team",
+                    "guardians",
+                    "everyone"
+                  ],
+                  "examples": [
+                    "class"
+                  ]
+                },
+                "platform_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "examples": [
+                    "1a"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "CalendarEventPatch": {
+        "type": "object",
+        "description": "Fehlende Felder bleiben unverändert; roles, tasks und participants gelten als ganze Liste.",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "deadline",
+              "meeting",
+              "convention",
+              "occasion",
+              "special_week"
+            ],
+            "examples": [
+              "deadline"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "Stellenplan einreichen"
+            ]
+          },
+          "calendar_area_id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "calendar_source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "time_rule": {
+            "$ref": "#/components/schemas/TimeRule"
+          },
+          "only_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "nur in diesem Jahr; nur bei Regeln «einmal im Jahr»",
+            "examples": [
+              2027
+            ]
+          },
+          "every_years": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 2,
+            "maximum": 20,
+            "examples": [
+              4
+            ]
+          },
+          "cycle_start_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              2027
+            ]
+          },
+          "holiday_rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "before",
+              "after",
+              "skip",
+              null
+            ],
+            "description": "wenn der Termin auf einen freien Tag fällt; leer = beibehalten",
+            "examples": [
+              "before"
+            ]
+          },
+          "starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "09:00"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "10:30"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120,
+            "examples": [
+              "Aula"
+            ]
+          },
+          "flow_template_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "examples": [
+              "stellenplanung"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000,
+            "examples": [
+              "Entwurf mit der Verwaltung abstimmen"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "calendar_role_id",
+                "participation"
+              ],
+              "properties": {
+                "calendar_role_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "participation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "E",
+                      "V",
+                      "M"
+                    ]
+                  },
+                  "minItems": 1,
+                  "description": "A ausführend, E entscheidend, V verantwortlich, M mitwirkend",
+                  "examples": [
+                    [
+                      "A",
+                      "V"
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "examples": [
+                    "Schülerzahlen übernehmen"
+                  ]
+                }
+              }
+            }
+          },
+          "participants": {
+            "type": "array",
+            "description": "Klassen und Gruppen, nie einzelne Lernende",
+            "items": {
+              "type": "object",
+              "required": [
+                "participant_type",
+                "label"
+              ],
+              "properties": {
+                "participant_type": {
+                  "type": "string",
+                  "enum": [
+                    "class",
+                    "level",
+                    "team",
+                    "guardians",
+                    "everyone"
+                  ],
+                  "examples": [
+                    "class"
+                  ]
+                },
+                "platform_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "examples": [
+                    "1a"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "CalendarEvent": {
+        "type": "object",
+        "required": [
+          "id",
+          "event_type",
+          "title",
+          "calendar_area_id",
+          "time_rule",
+          "rule_text",
+          "lock_version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "deadline",
+              "meeting",
+              "convention",
+              "occasion",
+              "special_week"
+            ],
+            "examples": [
+              "deadline"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "Stellenplan einreichen"
+            ]
+          },
+          "calendar_area_id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "calendar_source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "time_rule": {
+            "$ref": "#/components/schemas/TimeRule"
+          },
+          "only_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "nur in diesem Jahr; nur bei Regeln «einmal im Jahr»",
+            "examples": [
+              2027
+            ]
+          },
+          "every_years": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 2,
+            "maximum": 20,
+            "examples": [
+              4
+            ]
+          },
+          "cycle_start_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              2027
+            ]
+          },
+          "holiday_rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "before",
+              "after",
+              "skip",
+              null
+            ],
+            "description": "wenn der Termin auf einen freien Tag fällt; leer = beibehalten",
+            "examples": [
+              "before"
+            ]
+          },
+          "starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "09:00"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "10:30"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120,
+            "examples": [
+              "Aula"
+            ]
+          },
+          "flow_template_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "examples": [
+              "stellenplanung"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000,
+            "examples": [
+              "Entwurf mit der Verwaltung abstimmen"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "calendar_role_id",
+                "participation"
+              ],
+              "properties": {
+                "calendar_role_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "participation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "E",
+                      "V",
+                      "M"
+                    ]
+                  },
+                  "minItems": 1,
+                  "description": "A ausführend, E entscheidend, V verantwortlich, M mitwirkend",
+                  "examples": [
+                    [
+                      "A",
+                      "V"
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "examples": [
+                    "Schülerzahlen übernehmen"
+                  ]
+                }
+              }
+            }
+          },
+          "participants": {
+            "type": "array",
+            "description": "Klassen und Gruppen, nie einzelne Lernende",
+            "items": {
+              "type": "object",
+              "required": [
+                "participant_type",
+                "label"
+              ],
+              "properties": {
+                "participant_type": {
+                  "type": "string",
+                  "enum": [
+                    "class",
+                    "level",
+                    "team",
+                    "guardians",
+                    "everyone"
+                  ],
+                  "examples": [
+                    "class"
+                  ]
+                },
+                "platform_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "examples": [
+                    "0194a000-0000-7000-8000-000000000001"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "examples": [
+                    "1a"
+                  ]
+                }
+              }
+            }
+          },
+          "rule_text": {
+            "type": "string",
+            "examples": [
+              "jährlich, am 15.02."
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-12-24T08:00:00Z"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "examples": [
+              "2026-12-24T08:00:00Z"
+            ]
+          },
+          "lock_version": {
+            "type": "integer",
+            "examples": [
+              1
+            ]
+          }
+        }
+      },
+      "Occurrence": {
+        "type": "object",
+        "required": [
+          "calendar_event_id",
+          "occurrence_on",
+          "starts_on",
+          "ends_on",
+          "status"
+        ],
+        "properties": {
+          "calendar_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "occurrence_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ],
+            "description": "geplanter Tag nach der Zeitregel; Schlüssel für completion"
+          },
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-12"
+            ]
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-12"
+            ]
+          },
+          "starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "09:00"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "10:30"
+            ]
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "deadline",
+              "meeting",
+              "convention",
+              "occasion",
+              "special_week"
+            ],
+            "examples": [
+              "deadline"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "examples": [
+              "Stellenplan einreichen"
+            ]
+          },
+          "calendar_area_id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "flow_template_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "stellenplanung"
+            ]
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "1. Semester 2026/27"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "overdue",
+              "current",
+              "soon",
+              "planned",
+              "past"
+            ],
+            "examples": [
+              "soon"
+            ]
+          },
+          "completed_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          }
+        }
+      },
+      "Completion": {
+        "type": "object",
+        "required": [
+          "occurrence_on"
+        ],
+        "properties": {
+          "occurrence_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          },
+          "calendar_event_task_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ],
+            "description": "leer = ganzer Termin"
+          }
+        }
+      },
+      "SchoolYear": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "starts_on",
+          "ends_on"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "platform_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "2026/27"
+            ]
+          },
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2026-08-17"
+            ]
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-07-16"
+            ]
+          },
+          "changeover_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2026-08-01"
+            ]
+          },
+          "first_semester_ends_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-02-05"
+            ]
+          },
+          "second_semester_starts_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-02-08"
+            ]
+          },
+          "second_trimester_starts_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2026-11-16"
+            ]
+          },
+          "third_trimester_starts_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-03-15"
+            ]
+          }
+        }
+      },
+      "SchoolHoliday": {
+        "type": "object",
+        "required": [
+          "name",
+          "holiday_type",
+          "valid_from",
+          "valid_until",
+          "has_lessons",
+          "calculated"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "examples": [
+              "Sportferien"
+            ]
+          },
+          "holiday_type": {
+            "type": "string",
+            "enum": [
+              "holidays",
+              "public_holiday",
+              "bridge_day",
+              "training_day",
+              "day_off",
+              "special_day"
+            ],
+            "examples": [
+              "holidays"
+            ]
+          },
+          "anchor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "autumn_holidays",
+              "christmas_holidays",
+              "sports_holidays",
+              "spring_holidays",
+              "summer_holidays",
+              null
+            ],
+            "examples": [
+              "sports_holidays"
+            ]
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-22"
+            ]
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-03-05"
+            ]
+          },
+          "has_lessons": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          },
+          "calculated": {
+            "type": "boolean",
+            "description": "berechneter Feiertag des Kantons Zürich",
+            "examples": [
+              false
+            ]
+          }
+        }
+      },
+      "SchoolDay": {
+        "type": "object",
+        "required": [
+          "date",
+          "is_workday",
+          "is_school_day",
+          "in_school_year",
+          "reason"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          },
+          "is_workday": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "is_school_day": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "in_school_year": {
+            "type": "boolean",
+            "examples": [
+              true
+            ],
+            "description": "false = für diesen Tag ist kein Schuljahr erfasst"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Sportferien"
+            ]
+          }
+        }
+      },
+      "CatalogEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "color",
+          "is_active"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "examples": [
+              "SL"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Schulleitung"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "examples": [
+              "brand"
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          }
+        }
+      },
+      "DeadlineInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "due_on",
+          "status"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "Zugänge bestellen"
+            ]
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "done",
+              "cancelled"
+            ],
+            "examples": [
+              "open"
+            ]
+          },
+          "calendar_event_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "occurrence_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          }
+        }
+      },
+      "Deadline": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_module",
+          "source_reference",
+          "title",
+          "due_on",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "source_module": {
+            "type": "string",
+            "examples": [
+              "flow"
+            ]
+          },
+          "source_reference": {
+            "type": "string",
+            "examples": [
+              "run-17.step-3"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "examples": [
+              "Zugänge bestellen"
+            ]
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "done",
+              "cancelled"
+            ],
+            "examples": [
+              "open"
+            ]
+          },
+          "calendar_event_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000001"
+            ]
+          },
+          "occurrence_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "examples": [
+              "2027-02-15"
+            ]
+          }
+        }
+      },
+      "CursorMeta": {
+        "type": "object",
+        "required": [
+          "limit",
+          "next_cursor",
+          "has_more"
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "examples": [
+              50
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "eyJjIjp7fX0"
+            ]
+          },
+          "has_more": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          }
+        }
+      },
+      "PeriodMeta": {
+        "type": "object",
+        "required": [
+          "from",
+          "until"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-01-01"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "examples": [
+              "2027-12-31"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "examples": [
+              12
+            ]
+          },
+          "workdays": {
+            "type": "integer",
+            "examples": [
+              250
+            ]
+          },
+          "school_days": {
+            "type": "integer",
+            "examples": [
+              190
+            ]
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "RFC 9457",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "request_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "examples": [
+              "https://docs.eduksx.ch/problems/validation_failed"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "examples": [
+              "Ungültige Angaben"
+            ]
+          },
+          "status": {
+            "type": "integer",
+            "examples": [
+              422
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "examples": [
+              "Die Anfrage enthält ungültige Werte."
+            ]
+          },
+          "code": {
+            "type": "string",
+            "examples": [
+              "validation_failed"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "examples": [
+              "0194a000-0000-7000-8000-000000000009"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
