@@ -51,6 +51,7 @@ export default defineConfig({
             // Vom Blueprint erzeugt bzw. überschrieben (apply.py, release.py) – nicht umformatieren
             '*.md',
             'docs/**',
+            'site/**',
             'tests/Fixtures/**',
         ],
         sortTailwindcss: {

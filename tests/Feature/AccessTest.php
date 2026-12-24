@@ -38,13 +38,13 @@ final class AccessTest extends TestCase
         $this->assertGuest();
         $secret = '';
         $this->get('/anmelden/einrichten')->assertOk()->assertInertia(function (Page $page) use (&$secret): void {
-            $secret = str_replace(' ', '', (string) $page->component('auth/two-factor-setup', false)->toArray()['props']['secret']);
+            $secret = str_replace(' ', '', (string) $page->component('auth/two-factor-setup')->toArray()['props']['secret']);
         });
         $this->post('/anmelden/einrichten', ['code' => '000000'])->assertSessionHasErrors('code');
         $this->post('/anmelden/einrichten', ['code' => Totp::code($secret, time())])->assertRedirect('/konto/codes');
         $this->assertAuthenticatedAs($user);
 
-        $this->get('/konto/codes')->assertInertia(fn (Page $page) => $page->component('auth/recovery-codes', false)->has('codes', 8));
+        $this->get('/konto/codes')->assertInertia(fn (Page $page) => $page->component('auth/recovery-codes')->has('codes', 8));
         $this->get('/konto/codes')->assertRedirect('/');           // nur einmal
         $this->get('/kalender')->assertRedirect('/konto');         // zuerst ein eigenes Passwort
         $this->put('/konto/passwort', ['current_password' => 'falsch', 'password' => 'Neues-Passwort-2027-x', 'password_confirmation' => 'Neues-Passwort-2027-x'])->assertSessionHasErrors('current_password');

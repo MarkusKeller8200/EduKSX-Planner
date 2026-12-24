@@ -60,7 +60,8 @@ class EventController extends Controller
     public function create(Request $request): Response
     {
         $date = $request->query('datum');
-        $date = is_string($date) && Dates::isValid($date) ? $date : CalendarReader::today();
+        $chosen = is_string($date) && Dates::isValid($date);
+        $date = $chosen ? $date : CalendarReader::today();
         $copy = $request->query('vorlage');
         $source = is_string($copy) && Str::isUuid($copy) ? CalendarEvent::query()->with(['participations', 'tasks', 'participants'])->find($copy) : null;
         if ($source !== null) {
@@ -68,7 +69,8 @@ class EventController extends Controller
             $data['title'] = mb_substr('Kopie von '.$source->title, 0, 200);
             $data['tasks'] = array_map(fn (array $t): array => ['id' => null] + $t, $data['tasks']);
         } else {
-            $data = ['event_type' => EventType::Task->value, 'time_rule' => ['type' => 'date', 'date' => substr($date, 5)], 'only_year' => Dates::year($date), 'roles' => [], 'tasks' => [], 'participants' => []] + array_fill_keys(EventInput::FIELDS, null);
+            // Im Kalender ein Tag angetippt: einmaliger Termin; sonst gilt die Regel jedes Jahr.
+            $data = ['event_type' => EventType::Task->value, 'time_rule' => ['type' => 'date', 'date' => substr($date, 5)], 'only_year' => $chosen ? Dates::year($date) : null, 'roles' => [], 'tasks' => [], 'participants' => []] + array_fill_keys(EventInput::FIELDS, null);
             $area = $request->query('bereich');
             $data['calendar_area_id'] = is_string($area) ? $area : null;
         }

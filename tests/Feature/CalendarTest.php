@@ -45,7 +45,7 @@ final class CalendarTest extends TestCase
         $this->assertEqualsCanonicalizing(['organization_id' => Organization::id(), 'calendar_event_id' => $event->id], $outbox->data(), 'nur IDs');
         $this->assertDatabaseHas('data_changes', ['subject_type' => 'calendar_events', 'subject_id' => $event->id, 'action' => 'created']);
 
-        $this->get("/termine/{$event->id}")->assertOk()->assertInertia(fn (Page $page) => $page->component('events/show', false)->where('event.title', 'Klassenlager')->has('items', 3));
+        $this->get("/termine/{$event->id}")->assertOk()->assertInertia(fn (Page $page) => $page->component('events/show')->where('event.title', 'Klassenlager')->has('items', 3));
     }
 
     public function test_update_keeps_task_ids_and_refuses_an_outdated_state(): void
@@ -134,11 +134,14 @@ final class CalendarTest extends TestCase
         CalendarEvent::factory()->rule(['type' => 'weekly', 'weekday' => 2])->create();
         CalendarEvent::factory()->rule(['type' => 'anchor', 'anchor' => 'school_year_end', 'offset' => 0, 'unit' => 'days'])->create();
 
-        $count = fn (string $query, int $n) => $this->get('/kalender?'.$query)->assertOk()->assertInertia(fn (Page $page) => $page->component('calendar/index', false)->has('items', $n));
+        $count = fn (string $query, int $n) => $this->get('/kalender?'.$query)->assertOk()->assertInertia(fn (Page $page) => $page->component('calendar/index')->has('items', $n));
         $count('', 3);                                    // Serie nur einmal
         $count('ansicht=monat&datum=2027-02-10', 5);      // vier Dienstage und der verschobene Stellenplan
         $count('ansicht=woche&datum=2027-02-17', 2);      // verschoben auf Freitag, 19. Februar
         $count('ansicht=woche&datum=2027-02-24', 1);
+        $count('ansicht=tag&datum=2027-02-19', 1);
+        $count('ansicht=tag&datum=2027-02-20', 0);
+        $this->get('/kalender?ansicht=jahr&datum=2027-02-10')->assertInertia(fn (Page $page) => $page->where('period.from', '2026-08-01')->where('period.until', '2027-07-31'));
         $count('ansicht=liste&rolle='.$role->id, 1);
         $count('ansicht=liste&bereich='.$a->calendar_area_id, 1);
         $count('ansicht=quartale&regel=school_year', 1);
@@ -147,7 +150,14 @@ final class CalendarTest extends TestCase
         $count('ansicht=liste&suche='.urlencode('%'), 1);
         $count('ansicht=unbekannt&datum=quatsch&jahr=-1&bereich[]=x&regel=x', 3);
         $this->get('/kalender?ansicht=monat&datum=2027-02-10')->assertInertia(fn (Page $page) => $page->where('period.from', '2027-02-01')->where('period.until', '2027-02-28')->has('marks', 1));
-        $this->get('/')->assertOk()->assertInertia(fn (Page $page) => $page->component('start', false)->where('next_break.label', 'Sportferien'));
+        $this->get('/')->assertOk()->assertInertia(fn (Page $page) => $page->component('start')->where('next_break.label', 'Sportferien'));
+    }
+
+    public function test_a_new_event_repeats_yearly_unless_a_day_was_chosen(): void
+    {
+        $this->signIn('editor');
+        $this->get('/termine/neu')->assertInertia(fn (Page $page) => $page->component('events/form')->where('data.only_year', null));
+        $this->get('/termine/neu?datum=2027-03-05')->assertInertia(fn (Page $page) => $page->where('data.only_year', 2027)->where('data.time_rule.date', '03-05'));
     }
 
     public function test_trash_and_restore(): void

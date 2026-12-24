@@ -14,15 +14,15 @@ final class InfoPagesTest extends TestCase
     public function test_public_pages_without_sign_in(): void
     {
         foreach (['hilfe', 'datenschutz', 'barrierefreiheit', 'ki-hinweise', 'entwickler', 'impressum', 'versionen', 'lizenzen', 'sitemap'] as $page) {
-            $this->get("/{$page}")->assertOk()->assertInertia(fn (Page $p) => $p->component("info/{$page}", false)->where('auth', null)->has('footer.version'));
+            $this->get("/{$page}")->assertOk()->assertInertia(fn (Page $p) => $p->component("info/{$page}")->where('auth', null)->has('footer.version'));
         }
-        $this->get('/api/docs')->assertOk()->assertInertia(fn (Page $p) => $p->component('info/api', false)->has('spec.endpoints'));
+        $this->get('/api/docs')->assertOk()->assertInertia(fn (Page $p) => $p->component('info/api')->has('spec.endpoints'));
         $this->getJson('/openapi/planner-v1.json')->assertOk()->assertJsonPath('openapi', fn (string $v): bool => str_starts_with($v, '3.'));
     }
 
     public function test_not_found_page_does_not_repeat_the_address(): void
     {
-        $this->get('/gibt-es-nicht-geheim')->assertNotFound()->assertInertia(fn (Page $p) => $p->component('fehler', false)->where('status', 404));
+        $this->get('/gibt-es-nicht-geheim')->assertNotFound()->assertInertia(fn (Page $p) => $p->component('fehler')->where('status', 404));
         $this->getJson('/api/v1/gibt-es-nicht')->assertNotFound()->assertHeader('Content-Type', 'application/problem+json');
         $this->get('/ical/'.str_repeat('0', 48).'.ics')->assertNotFound();
     }

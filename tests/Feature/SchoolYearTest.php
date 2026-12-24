@@ -21,7 +21,7 @@ final class SchoolYearTest extends TestCase
         $this->post('/schuljahre', $this->input())->assertSessionHasNoErrors();
         $year = SchoolYear::query()->with('holidays')->sole();
         $this->assertCount(2, $year->holidays);
-        $this->get("/schuljahre/{$year->id}")->assertInertia(fn (Page $page) => $page->component('school-years/show', false)->where('check.hints', fn ($hints): bool => count($hints) > 0));
+        $this->get("/schuljahre/{$year->id}")->assertInertia(fn (Page $page) => $page->component('school-years/show')->where('check.hints', fn ($hints): bool => count($hints) > 0));
         $this->assertDatabaseHas('outbox_events', ['type' => 'planner.school_year.created', 'subject_id' => $year->id]);
 
         $data = $this->input(['lock_version' => $year->lock_version, 'holidays' => [['id' => $year->holidays[0]?->id, 'name' => 'Herbst', 'holiday_type' => 'holidays', 'anchor' => 'autumn_holidays', 'valid_from' => '2027-10-11', 'valid_until' => '2027-10-22']]]);
@@ -49,7 +49,7 @@ final class SchoolYearTest extends TestCase
     {
         $last = SchoolYear::factory()->create();
         $this->signIn('editor');
-        $this->get('/schuljahre/neu')->assertInertia(fn (Page $page) => $page->component('school-years/form', false)->where('data.name', '2027/28')->where('copied_from', '2026/27')
+        $this->get('/schuljahre/neu')->assertInertia(fn (Page $page) => $page->component('school-years/form')->where('data.name', '2027/28')->where('copied_from', '2026/27')
             ->where('data.starts_on', $last->starts_on->addDays(364)->toDateString()));
     }
 
@@ -62,7 +62,7 @@ final class SchoolYearTest extends TestCase
         $this->post('/abos', ['name' => 'Handy', 'calendar_role_id' => $role->id])->assertRedirect('/abos');
         $url = '';
         $this->get('/abos')->assertInertia(function (Page $page) use (&$url): void {
-            $url = (string) $page->component('subscriptions/index', false)->has('subscriptions', 1)->toArray()['props']['new_url'];
+            $url = (string) $page->component('subscriptions/index')->has('subscriptions', 1)->toArray()['props']['new_url'];
         });
         $this->get('/abos')->assertInertia(fn (Page $page) => $page->where('new_url', null));
         $this->assertDatabaseMissing('calendar_subscriptions', ['token_hash' => basename($url, '.ics')]);

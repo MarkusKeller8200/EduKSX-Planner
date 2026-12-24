@@ -23,7 +23,7 @@ use Inertia\Response;
 /** Übersicht, Ansichten des Kalenders (PLN-F-05, F-06) und Export. */
 class CalendarController extends Controller
 {
-    public const VIEWS = ['zeitleiste', 'monat', 'woche', 'liste', 'quartale'];
+    public const VIEWS = ['zeitleiste', 'jahr', 'monat', 'woche', 'tag', 'liste', 'quartale'];
 
     public function __construct(private readonly CalendarReader $reader) {}
 
@@ -105,7 +105,7 @@ class CalendarController extends Controller
     }
 
     /**
-     * Zeitraum aus der Adresse: `datum` für Monat und Woche, sonst `jahr` mit `basis` (Kalender- oder Schuljahr).
+     * Zeitraum aus der Adresse: `datum` für Jahr (Schuljahr), Monat, Woche und Tag, sonst `jahr` mit `basis` (Kalender- oder Schuljahr).
      *
      * @return array{string, string, array{date: string, year: int, basis: string}}
      */
@@ -126,6 +126,14 @@ class CalendarController extends Controller
             $last = Dates::make(Dates::year($date), Dates::month($date), 31);
 
             return [Dates::addDays($first, 1 - Dates::weekday($first)), Dates::addDays($last, 7 - Dates::weekday($last)), $period];
+        }
+        if ($view === 'tag') {
+            return [$date, $date, $period];
+        }
+        if ($view === 'jahr') {
+            $start = Dates::year($date) - (Dates::month($date) < 8 ? 1 : 0);
+
+            return ["{$start}-08-01", ($start + 1).'-07-31', $period];
         }
         if ($view === 'woche') {
             $monday = Dates::addDays($date, 1 - Dates::weekday($date));
