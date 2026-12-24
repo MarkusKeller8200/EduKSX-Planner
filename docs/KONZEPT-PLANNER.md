@@ -156,8 +156,8 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| Grenzen der Semester und Trimester sind im Prototyp Annahmen | ZU PRÜFEN | Offen |
-| Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung | OFFEN | Offen |
+| Grenzen der Semester und Trimester sind im Prototyp Annahmen; in der Anwendung trägt sie jede Schule beim Schuljahr selbst ein, die Vorschläge prüft sie | ZU PRÜFEN | Im Test |
+| Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung. Annahme vom 24.12.2026, nicht beschlossen: Sie wird nicht mitgeliefert, eine Schule legt sie bei Bedarf unter «Kataloge» an | OFFEN | Offen |
 | Für die Jahresplanung selbst gibt es noch keinen eigenen Prototyp, nur den Kalender in EduKSX-Flow | OFFEN | Offen |
 
 ## 9. Quellen
