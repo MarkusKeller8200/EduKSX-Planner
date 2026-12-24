@@ -15,6 +15,9 @@ Abbild und ersetzt den Container. Schlägt der Bau fehl, läuft der bisherige Co
 
 Blockiert Windows das Skript: `powershell -ExecutionPolicy Bypass -File .\docker-lokal.ps1`.
 
+**Einmalpasswort:** Beim ersten Start steht es in `%LOCALAPPDATA%\EduKSX-Planner-Einmalpasswort.txt`. Ist es in der Anwendung ersetzt,
+löscht der nächste Aufruf des Skripts die Datei.
+
 **Daten:** Volumes `eduksx-planner-db` (PostgreSQL und Sicherungen) und `eduksx-planner-daten` (`APP_KEY`). Ohne den `APP_KEY`
 sind die zweiten Faktoren nicht mehr lesbar, darum beide zusammen sichern.
 

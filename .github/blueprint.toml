@@ -277,7 +277,7 @@ agent_team = false
 # Wartbarkeit), Tokenkosten, Rückfragen als Kachel mit Empfehlung und «Eigener Text», Issues erst nach Freigabe.
 # apply.py bzw. der Update-PR führt ihn zwischen den Marken «blueprint:arbeitsweise» nach.
 arbeitsweise = true
-regeln = ["Barrierefreiheit: Oberfläche nach WCAG 2.1 AA (eCH-0059) gestalten und prüfen", "Nichtziel: kein Schuljahr als Stammdaten (führt connect)", "Nichtziel: keine Abläufe (Modul flow)", "Nichtziel: keine Lektionen und Ersatzstundenpläne (Modul timetable)", "Nichtziel: keine Stoffplanung des Unterrichts", "Nichtziel: keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, gleiches Repository)"] # eigene Leitplanken für AGENTS.md, z. B. ["Keine neue Pflicht-Abhängigkeit im Kern"]
+regeln = ["Barrierefreiheit: Oberfläche nach WCAG 2.1 AA (eCH-0059) gestalten und prüfen", "Nichtziel: kein Schuljahr als Stammdaten (führt connect)", "Nichtziel: keine Abläufe (Modul flow)", "Nichtziel: keine Lektionen und Ersatzstundenpläne (Modul timetable)", "Nichtziel: keine Stoffplanung des Unterrichts", "Nichtziel: keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, Repository EduKSX-Staffing)"] # eigene Leitplanken für AGENTS.md, z. B. ["Keine neue Pflicht-Abhängigkeit im Kern"]
 # Architektur-Repository (owner/name, #167): Will das Projekt vom Konzept abweichen, läuft das immer über dieses
 # Repository (Issue bzw. Entscheid dort). Mit Eintrag: Regel in AGENTS.md und Punkt in der PR-Vorlage. Leer = keine.
 architektur_repo = "MarkusKeller8200/EduKSX-Architektur"

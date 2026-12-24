@@ -62,7 +62,7 @@ class HandleInertiaRequests extends Middleware
         $repository = rtrim((string) config('planner.footer.repository'), '/');
         $build = strtolower(trim((string) config('planner.footer.build')));
         $ref = preg_match('/^[0-9a-f]{7,40}$/', $build) === 1 ? $build : 'v'.AppVersion::release();
-        $issues = trim((string) config('planner.footer.issues'));
+        $optional = fn (string $key): ?string => trim((string) config('planner.footer.'.$key)) ?: null;
 
         return [
             'version' => $current['version'],
@@ -71,9 +71,11 @@ class HandleInertiaRequests extends Middleware
             'versionHref' => '/versionen',
             'helpHref' => '/hilfe',
             'privacyHref' => '/datenschutz',
-            'legalHref' => '/impressum',
+            'legalHref' => '/rechtliches',
             'sourceUrl' => $repository.'/tree/'.$ref,
-            'issuesUrl' => $issues !== '' ? $issues : null,
+            'issuesUrl' => $optional('issues'),
+            'projectPageUrl' => $optional('project_page'),
+            'sponsorUrl' => $optional('sponsor'),
         ];
     }
 }

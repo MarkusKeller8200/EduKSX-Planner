@@ -118,7 +118,7 @@ return [
     // Nur diese Seiten ohne Anmeldung und ohne Personendaten dürfen Suchmaschinen aufnehmen, und nur in der Produktion.
     'search_index' => [
         'enabled' => true,
-        'public_paths' => ['/hilfe', '/versionen', '/entwickler', '/ki-hinweise', '/datenschutz', '/barrierefreiheit', '/lizenzen', '/impressum'],
+        'public_paths' => ['/hilfe', '/versionen', '/entwickler', '/ki-hinweise', '/datenschutz', '/barrierefreiheit', '/lizenzen', '/rechtliches', '/impressum'],
         'asset_paths' => ['/build/'],
         'setting' => PlannerSettings::SEARCH_INDEX,
     ],

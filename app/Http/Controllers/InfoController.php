@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Support\AppVersion;
+use App\Support\PlannerSettings;
+use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
@@ -16,6 +18,11 @@ class InfoController extends Controller
     public function page(Request $request): Response
     {
         return Inertia::render('info/'.$request->route()?->defaults['page'], ['repository' => rtrim((string) config('planner.footer.repository'), '/')]);
+    }
+
+    public function imprint(Settings $settings): Response
+    {
+        return Inertia::render('info/impressum', ['operator' => array_map(fn (string $key): string => trim((string) $settings->get($key)), PlannerSettings::OPERATOR)]);
     }
 
     public function versions(): Response

@@ -15,7 +15,7 @@ Fachmodul planner der EduKSX-Plattform: Jahreskalender und Jahresplanung für Sc
 - keine Abläufe (Modul flow)
 - keine Lektionen und Ersatzstundenpläne (Modul timetable)
 - keine Stoffplanung des Unterrichts
-- keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, gleiches Repository)
+- keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, Repository EduKSX-Staffing)
 
 ## Datenschutz
 
@@ -32,7 +32,7 @@ Datenschutzstelle einbeziehen (z. B. Vorabkontrolle bzw. Datenschutz-Folgenabsch
 | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Wie heisst das Projekt (voller Name)?                                     | EduKSX-Planner                                                                                                                                                                                                                                                       |
 | Was soll das Projekt leisten, und für wen? (ein bis zwei Sätze)           | Fachmodul planner der EduKSX-Plattform: Jahreskalender und Jahresplanung für Schulen im Kanton Zürich mit Ferien, Anlässen, Fristen und Zeitregeln. Andere Module lesen die Termine über die API.                                                                    |
-| Was gehört ausdrücklich nicht dazu (Nichtziele)?                          | kein Schuljahr als Stammdaten (führt connect), keine Abläufe (Modul flow), keine Lektionen und Ersatzstundenpläne (Modul timetable), keine Stoffplanung des Unterrichts, keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, gleiches Repository) |
+| Was gehört ausdrücklich nicht dazu (Nichtziele)?                          | kein Schuljahr als Stammdaten (führt connect), keine Abläufe (Modul flow), keine Lektionen und Ersatzstundenpläne (Modul timetable), keine Stoffplanung des Unterrichts, keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, Repository EduKSX-Staffing) |
 | Welcher Kurzname soll in den Release-Titeln stehen?                       | Planner                                                                                                                                                                                                                                                              |
 | Ist es eine Web-Anwendung, eine Desktop-Anwendung oder beides?            | web                                                                                                                                                                                                                                                                  |
 | Wer nutzt die Anwendung?                                                  | öffentliche Organe                                                                                                                                                                                                                                                   |
