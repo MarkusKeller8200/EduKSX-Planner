@@ -1,0 +1,38 @@
+<?php
+
+// Meldungen der verwendeten Prüfregeln; neue Regeln hier ergänzen (Test ValidationMessagesTest).
+return [
+    'after' => '«:attribute» muss nach dem :date liegen.',
+    'after_or_equal' => '«:attribute» darf nicht vor dem Beginn liegen.',
+    'array' => '«:attribute» ist unvollständig.',
+    'before' => '«:attribute» muss vor dem :date liegen.',
+    'between' => ['numeric' => '«:attribute» liegt zwischen :min und :max.', 'string' => '«:attribute» hat :min bis :max Zeichen.', 'array' => '«:attribute» hat :min bis :max Einträge.', 'file' => '«:attribute» hat die falsche Grösse.'],
+    'boolean' => '«:attribute» ist ja oder nein.',
+    'confirmed' => 'Die Wiederholung von «:attribute» stimmt nicht überein.',
+    'current_password' => 'Das Passwort stimmt nicht.',
+    'date_format' => '«:attribute» ist kein gültiges Datum bzw. keine gültige Uhrzeit.',
+    'different' => '«:attribute» muss sich vom bisherigen unterscheiden.',
+    'distinct' => '«:attribute» kommt doppelt vor.',
+    'email' => '«:attribute» ist keine gültige E-Mail-Adresse.',
+    'enum' => 'Die Auswahl bei «:attribute» ist ungültig.',
+    'exists' => 'Die Auswahl bei «:attribute» gibt es nicht mehr.',
+    'gt' => ['numeric' => '«:attribute» muss grösser als :value sein.', 'string' => '«:attribute» ist zu kurz.', 'array' => '«:attribute» hat zu wenige Einträge.', 'file' => '«:attribute» ist zu klein.'],
+    'in' => 'Die Auswahl bei «:attribute» ist ungültig.',
+    'integer' => '«:attribute» muss eine ganze Zahl sein.',
+    'max' => ['numeric' => '«:attribute» ist höchstens :max.', 'string' => '«:attribute» hat höchstens :max Zeichen.', 'array' => '«:attribute» hat höchstens :max Einträge.', 'file' => '«:attribute» ist zu gross.'],
+    'min' => ['numeric' => '«:attribute» ist mindestens :min.', 'string' => '«:attribute» hat mindestens :min Zeichen.', 'array' => 'Bei «:attribute» mindestens :min Eintrag wählen.', 'file' => '«:attribute» ist zu klein.'],
+    'numeric' => '«:attribute» muss eine Zahl sein.',
+    'present' => '«:attribute» fehlt.',
+    'prohibits' => '«:attribute» lässt sich nicht mit den übrigen Angaben verbinden.',
+    'regex' => '«:attribute» hat ein ungültiges Format.',
+    'required' => 'Bitte «:attribute» angeben.',
+    'required_with' => 'Bitte «:attribute» angeben.',
+    'string' => '«:attribute» muss ein Text sein.',
+    'unique' => '«:attribute» gibt es schon.',
+    'uuid' => 'Die Auswahl bei «:attribute» ist ungültig.',
+    'password' => [
+        'letters' => '«:attribute» braucht mindestens einen Buchstaben.', 'mixed' => '«:attribute» braucht Gross- und Kleinbuchstaben.', 'numbers' => '«:attribute» braucht mindestens eine Ziffer.',
+        'symbols' => '«:attribute» braucht mindestens ein Sonderzeichen.', 'uncompromised' => 'Dieses Passwort ist aus einem Datenleck bekannt. Bitte ein anderes wählen.',
+    ],
+    'attributes' => ['email' => 'E-Mail', 'password' => 'Passwort', 'code' => 'Code', 'name' => 'Bezeichnung', 'from' => 'from', 'until' => 'until', 'due_on' => 'due_on', 'status' => 'status'],
+];

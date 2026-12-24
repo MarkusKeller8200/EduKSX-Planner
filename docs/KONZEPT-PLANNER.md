@@ -48,8 +48,8 @@ oder auslassen.
 | PL4 | Zeitarten | wie oben, Ferien werden benötigt | BESCHLOSSEN 19.11.2026 | Erledigt 🟢 |
 | PL5 | Zeitpunkte und Intervalle steuern die Auswahl der Zeitregeln | ja (bisher Flow E17) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | PL6 | Periode und Intervall | getrennt mit Verknüpfung: Intervall = wann genau, Periode = Häufigkeit pro Jahr; mehrjährig als «alle n Jahre ab Jahr» (bisher Flow E19) | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
-| PL7 | Technischer Aufbau der zwei Module | eine Anwendung mit zwei Schemas oder zwei Anwendungen im selben Repo | OFFEN | Offen |
-| PL8 | Teilaufgaben eines Termins | als Checkliste am Termin oder als Ablauf in `flow` | OFFEN | Offen |
+| PL7 | Technischer Aufbau der zwei Module | vorläufig umgesetzt: eine Anwendung, je Modul ein Datenbankschema (`planner`, später `staffing`); Alternative: zwei Anwendungen im selben Repo | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
+| PL8 | Teilaufgaben eines Termins | vorläufig umgesetzt: kurze Checkliste am Termin; mehrstufige Abläufe über die Verknüpfung mit `flow` | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
 
 ## 4. Abgleich mit EduKSX-Architektur
 
@@ -68,23 +68,23 @@ oder auslassen.
 
 | ID | Anforderung | Priorität | Herkunft | Status |
 | --- | --- | --- | --- | --- |
-| PLN-F-01 | Termine mit Bereich, Beteiligung je Rolle (A/E/V/M), Teilaufgaben, Quelle, Notiz und «erledigt» je Vorkommen. | MUSS | FLW-F-15 | Offen |
-| PLN-F-02 | Zeitregeln: jährlich (Quartal, KW, Datum, Zeitraum, «nur Jahr»), Schuljahresanker ± Tage/Wochen/Monate, Ferienanker, Trimester/Semester/Quartal (Beginn, Ende, ganz ± Tage), monatlich, wöchentlich, täglich, Wochentage, Wochenende, Arbeitstage (Feiertage ZH, Ostern berechnet), Schultage. | MUSS | FLW-F-16 | Offen |
-| PLN-F-03 | Ferienregel je Ereignis: beibehalten, letzter Schultag davor, erster danach, auslassen. | MUSS | FLW-F-17 | Offen |
-| PLN-F-04 | Semester, Ferien und schulfreie Tage je Schuljahr pflegen, mit Plausibilitätsprüfung und Anzahl Schultage. Beginn und Ende des Schuljahrs kommen aus `connect`. | MUSS | FLW-F-18 | Offen |
-| PLN-F-05 | Ansichten Zeitleiste (Bereiche × KW, Kalender- oder Schuljahr), Liste, Quartale; Filter nach Bereich, Rolle, Quelle, Regel, «nur offen», «nur mit Ablauf». | SOLL | FLW-F-19 | Offen |
-| PLN-F-06 | Monats- und Wochenansicht, auch mit Fristen offener Schritte aus `flow`; Export als ICS. | SOLL | FLW-F-35 | Offen |
-| PLN-F-07 | Kalender als iCalendar-Abo je Rolle. | KANN | FLW-F-22 | Offen |
-| PLN-F-08 | Anlässe und Spezialwochen (Projektwochen, Lager, Sporttage, Elternabende) mit Klassen bzw. Teilnehmenden. | MUSS | PL1 | Offen |
-| PLN-F-09 | Organisationsplanung der Schulleitung: Fristen, Sitzungen, Konvente, Zuständigkeiten. | MUSS | PL1 | Offen |
-| PLN-F-10 | Termine, Ferien, Arbeits- und Schultage über API und Ereignisse bereitstellen (`flow`, `timetable`, `time`, `staffing`). | MUSS | PL1, PL2 | Offen |
-| PLN-F-11 | Termin mit einer Ablaufvorlage aus `flow` verknüpfen; `planner` zeigt den Stand des Ablaufs. | SOLL | FLW-F-20 | Offen |
-| PLN-F-12 | Mehrjährige Termine («alle n Jahre ab Jahr»). | SOLL | PL6 | Offen |
-| PLN-F-13 | Kataloge Zeitpunkte, Intervalle, Perioden und Bereiche mit Kürzel, Beschreibung, Farbe und «Aktiv». | SOLL | PL5, PL6 | Offen |
-| PLN-F-14 | Fristen der Einsatzplanung (z. B. Stellenplan bis 15. Februar) als Termine übernehmen. | SOLL | STF-F-22 | Offen |
-| PLN-NF-01 | Alle Vorkommen eines Jahres in unter 500 ms bei 200 Terminen. | SOLL | FLW-NF-04 | Offen |
-| PLN-NF-02 | Zeitzone Europe/Zurich; Feiertage des Kantons Zürich berechnet (Ostern) und je Gemeinde ergänzbar. | MUSS | FLW-NF-05 | Offen |
-| PLN-NF-03 | Barrierefreiheit WCAG 2.1 AA; Zustand nie nur über Farbe. | MUSS | Architektur | Offen |
+| PLN-F-01 | Termine mit Bereich, Beteiligung je Rolle (A/E/V/M), Teilaufgaben, Quelle, Notiz und «erledigt» je Vorkommen. | MUSS | FLW-F-15 | Im Test |
+| PLN-F-02 | Zeitregeln: jährlich (Quartal, KW, Datum, Zeitraum, «nur Jahr»), Schuljahresanker ± Tage/Wochen/Monate, Ferienanker, Trimester/Semester/Quartal (Beginn, Ende, ganz ± Tage), monatlich, wöchentlich, täglich, Wochentage, Wochenende, Arbeitstage (Feiertage ZH, Ostern berechnet), Schultage. | MUSS | FLW-F-16 | Im Test |
+| PLN-F-03 | Ferienregel je Ereignis: beibehalten, letzter Schultag davor, erster danach, auslassen. | MUSS | FLW-F-17 | Im Test |
+| PLN-F-04 | Semester, Ferien und schulfreie Tage je Schuljahr pflegen, mit Plausibilitätsprüfung und Anzahl Schultage. Beginn und Ende des Schuljahrs kommen aus `connect`. | MUSS | FLW-F-18 | Im Test |
+| PLN-F-05 | Ansichten Zeitleiste (Bereiche × KW, Kalender- oder Schuljahr), Liste, Quartale; Filter nach Bereich, Rolle, Quelle, Regel, «nur offen», «nur mit Ablauf». | SOLL | FLW-F-19 | Im Test |
+| PLN-F-06 | Monats- und Wochenansicht, auch mit Fristen offener Schritte aus `flow`; Export als ICS. | SOLL | FLW-F-35 | Im Test |
+| PLN-F-07 | Kalender als iCalendar-Abo je Rolle. | KANN | FLW-F-22 | Im Test |
+| PLN-F-08 | Anlässe und Spezialwochen (Projektwochen, Lager, Sporttage, Elternabende) mit Klassen bzw. Teilnehmenden. | MUSS | PL1 | Im Test |
+| PLN-F-09 | Organisationsplanung der Schulleitung: Fristen, Sitzungen, Konvente, Zuständigkeiten. | MUSS | PL1 | Im Test |
+| PLN-F-10 | Termine, Ferien, Arbeits- und Schultage über API und Ereignisse bereitstellen (`flow`, `timetable`, `time`, `staffing`). | MUSS | PL1, PL2 | Im Test |
+| PLN-F-11 | Termin mit einer Ablaufvorlage aus `flow` verknüpfen; `planner` zeigt den Stand des Ablaufs. | SOLL | FLW-F-20 | In Arbeit |
+| PLN-F-12 | Mehrjährige Termine («alle n Jahre ab Jahr»). | SOLL | PL6 | Im Test |
+| PLN-F-13 | Kataloge Zeitpunkte, Intervalle, Perioden und Bereiche mit Kürzel, Beschreibung, Farbe und «Aktiv». | SOLL | PL5, PL6 | Im Test |
+| PLN-F-14 | Fristen der Einsatzplanung (z. B. Stellenplan bis 15. Februar) als Termine übernehmen. | SOLL | STF-F-22 | Im Test |
+| PLN-NF-01 | Alle Vorkommen eines Jahres in unter 500 ms bei 200 Terminen. | SOLL | FLW-NF-04 | Im Test |
+| PLN-NF-02 | Zeitzone Europe/Zurich; Feiertage des Kantons Zürich berechnet (Ostern) und je Gemeinde ergänzbar. | MUSS | FLW-NF-05 | Im Test |
+| PLN-NF-03 | Barrierefreiheit WCAG 2.1 AA; Zustand nie nur über Farbe. | MUSS | Architektur | Im Test |
 
 ## 6. Umsetzung
 
@@ -108,11 +108,24 @@ oder auslassen.
 
 **Datenschutz:** wenig Personendaten (Zuständigkeiten, Teilnehmende). Teilnehmende Lernende nur als Klasse, wenn es genügt.
 
+### Stand der Umsetzung (24.12.2026)
+
+Offene bzw. abweichende Punkte der ersten Umsetzung; alles Übrige entspricht den Anforderungen oben.
+
+| Punkt | Stand | Status |
+| --- | --- | --- |
+| Schuljahr | Bis `connect` produktiv ist, führt `planner` Beginn und Ende befristet selbst, mit Platz für die `platform_id` | Im Test |
+| PLN-F-11 Ablaufvorlage aus `flow` | Code am Termin mit Link; den Stand meldet `flow` als Frist über die API. Eine Abfrage bei `flow` fehlt, solange es dort keine Schnittstelle gibt | In Arbeit |
+| PLN-F-14 Fristen der Einsatzplanung | Andere Module melden Fristen über `/api/v1/org/external-deadlines`; `staffing` nutzt sie, sobald es gebaut ist | Im Test |
+| Anmeldung (G-05) | lokale Konten mit Passwort und zweitem Faktor; Passkey (AN13) und OIDC (AN12) folgen | In Arbeit |
+| Mandantentrennung (G-06) | eine Instanz je Schule, `organization_id` in jeder Tabelle; keine Row-Level-Security | Offen |
+| Aufbewahrung (G-04) | Papierkorb 30 Tage, Meldungen 30 bzw. 90 Tage; Fristen für Konten und Änderungsprotokoll fehlen | Offen |
+
 ## 7. Prüfpunkte vor dem Echtbetrieb
 
 | Nr. | Prüfpunkt | Bereich | Status |
 | --- | --- | --- | --- |
-| PLN-P-01 | Zeitregeln mit den Referenztests des Prototyps grün (alle Arten, Ferienregel, Schaltjahr, Ostern, Jahreswechsel). | Tests | Offen |
+| PLN-P-01 | Zeitregeln mit den Referenztests des Prototyps grün (alle Arten, Ferienregel, Schaltjahr, Ostern, Jahreswechsel). | Tests | Im Test |
 | PLN-P-02 | Schuljahres- und Feriendaten der Schule erfasst und geprüft; keine Testdaten anderer Schulen. | Betrieb | Offen |
 | PLN-P-03 | Verträge mit `flow`, `timetable` und `time` getestet. | Schnittstellen | Offen |
 
@@ -124,14 +137,14 @@ Gemeinsame Prüfpunkte aller Module:
 | G-02 | ISDS-Konzept (Schutzbedarf, Massnahmen) erstellt; Personendaten nur so viele wie nötig (Datenminimierung). | Datenschutz | Offen |
 | G-03 | Datenhaltung und Sicherungen in der Schweiz; Auftragsbearbeitungsvertrag mit dem Betreiber. | Datenschutz | Offen |
 | G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Offen |
-| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | Offen |
+| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | In Arbeit |
 | G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Offen |
-| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Offen |
-| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Offen |
+| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Im Test |
+| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Im Test |
 | G-09 | Sicherheitsprüfung (OWASP ASVS Stufe 2, Penetrationstest) ohne offene hohe Befunde; CodeQL und Abhängigkeitsprüfung grün. | Sicherheit | Offen |
-| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Offen |
-| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | Offen |
-| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | Offen |
+| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Im Test |
+| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | Im Test |
+| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | In Arbeit |
 | G-13 | Auftritt nach CI MarKusSXCH; keine Fremd-/Herstellernamen; Begriffe über EduKSX-Glossary. | Bedienung | Offen |
 | G-14 | Sicherung und Wiederherstellung getestet; RTO/RPO dokumentiert und eingehalten. | Betrieb | Offen |
 | G-15 | Überwachung (Verfügbarkeit, Fehler, Laufzeiten) ohne Personendaten in Protokollen; Betriebshandbuch vorhanden. | Betrieb | Offen |
@@ -142,7 +155,7 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| PL7 (Aufbau) und PL8 (Teilaufgaben) | OFFEN | Offen |
+| PL7 (Aufbau) und PL8 (Teilaufgaben): umgesetzt nach Empfehlung, zu bestätigen | EMPFOHLEN | Offen |
 | Grenzen der Semester und Trimester sind im Prototyp Annahmen | ZU PRÜFEN | Offen |
 | Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung | OFFEN | Offen |
 | Für die Jahresplanung selbst gibt es noch keinen eigenen Prototyp, nur den Kalender in EduKSX-Flow | OFFEN | Offen |
@@ -158,5 +171,6 @@ Gemeinsame Prüfpunkte aller Module:
 
 ## 10. Verlauf
 
+- 2026-12-24: Modul `planner` erstmals umgesetzt (Auftrag von Markus im Projekt); PL7 und PL8 vorläufig nach Empfehlung.
 - 2026-12-24: Konzeptentwurf aus der Modulkarte der Architektur und dem Kalender des Flow-Prototyps 0.17.5 zusammengeführt; PL2 und
   PL3 per Kachel entschieden.

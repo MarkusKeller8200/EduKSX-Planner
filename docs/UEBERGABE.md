@@ -1,0 +1,66 @@
+# Übergabe an einen neuen Chat – EduKSX-Planner
+
+Stand: **2026-12-24** – Modul `planner` umgesetzt, Pull Request offen, kein Release.
+[PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
+`docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
+danach wird er geschlossen.
+
+## Start nächster Chat (Übergabe 2026-12-24)
+
+**Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende `KONZEPT-*.md`.
+
+**Stand Code und CI**
+
+- Das Modul liegt auf dem Branch `claude/project-thread-94scuo`; bis zum Merge enthält `main` nur die Konzepte.
+- Noch kein Release. Nächstes nur auf ausdrückliche Freigabe.
+- Prüfen: `composer ci:check`; lokal testen mit `docker-lokal.ps1` (DEPLOY.md).
+
+**Offene Issues und ihr Status**
+
+| Issue | Meilenstein | Status | Inhalt |
+| --- | --- | --- | --- |
+| #3 | 0.1.0 – Jahreskalender | Offen (`triage`) | DSFA bzw. Vorabkontrolle klären |
+| #4 | 0.1.0 – Jahreskalender | Offen (`triage`) | Passkey und OIDC |
+| #5 | 0.1.0 – Jahreskalender | Offen (`triage`) | Mandantentrennung in der Datenbank |
+| #6 | 0.1.0 – Jahreskalender | Offen (`triage`) | Aufbewahrungsfristen |
+| #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
+
+Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
+
+**Von Hand durch Projektverantwortliche:r**
+
+| Punkt | Status |
+| --- | --- |
+| Nach dem Merge: Secret `BLUEPRINT_ADMIN_TOKEN` eintragen und Workflow «Einstellungen anwenden» starten (Rulesets, Topics, Pages, Dependabot) | Offen |
+| PL7 (eine Anwendung, zwei Schemas) und PL8 (Checkliste am Termin) bestätigen oder ändern | Offen |
+
+**Hinweise für die Arbeit**
+
+- Tests laufen nur mit PostgreSQL, nicht mit SQLite. Vor den Tests `npm run build` ausführen.
+- Core überschreibt Konfiguration nur auf der obersten Ebene: Wer in `config/eduksx.php` einen Schlüssel setzt, setzt ihn ganz.
+- `docs/ROLLEN-RECHTE.md` und `docs/LIZENZEN.md` sind erzeugt, nicht von Hand ändern.
+- Neue Seiten gehören in `resources/js/lib/nav.tsx`, sonst schlägt `SitemapTest` fehl.
+
+**Arbeitsregeln** (siehe AGENTS.md)
+
+- Jedes Thema aus dem Chat → Issue mit Testliste; Status `_1 bereit` → `_2 in Arbeit` → `_3 Beta-Test`.
+- Verbesserungen aus dem Test nur als Issue anlegen; umsetzen erst nach Freigabe.
+- Releases nur nach ausdrücklicher Freigabe; `VERSION`, Tags und Releases nicht anfassen.
+- Löschen nur nach Rückfrage.
+
+## Sitzungen
+
+Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
+gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Modul planner
+
+- Blueprint angewendet, Modul `planner` nach Konzept und Prototyp umgesetzt, Docker-Image und Skript erstellt.
+- Offen: siehe Tabellen oben.
+
+## Entscheide
+
+Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
+gehören zusätzlich in AGENTS.md.
+
+- 2026-12-24 (vorläufig, Annahme der Umsetzung): PL7 eine Anwendung mit zwei Schemas, PL8 Checkliste am Termin.
