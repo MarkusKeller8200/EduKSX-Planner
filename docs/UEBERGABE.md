@@ -33,7 +33,8 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 | --- | --- |
 | Secret `BLUEPRINT_ADMIN_TOKEN` eintragen | Erledigt |
 | Einstellungen «von Hand» gemäss Blueprint setzen (Kennungen in `.github/blueprint.toml` › `[konformitaet]`) | Erledigt |
-| Token für dieses Repository freigeben («Repository access», «Administration: Read and write»), danach Workflow «Einstellungen anwenden» starten (Rulesets, Topics, Pages, Dependabot); der Probelauf vom 2026-12-24 meldet dafür noch 403 | Offen |
+| Token für dieses Repository freigeben und Workflow «Einstellungen anwenden» ausführen (2026-12-24: 15 erledigt, 0 fehlgeschlagen) | Erledigt |
+| Für einen Server: `APP_URL`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PFAD` in `.github/blueprint.toml` sowie Secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` und Deploy-Key eintragen; für den lokalen Betrieb nicht nötig | Offen |
 | PL7 (eine Anwendung, zwei Schemas) und PL8 (Checkliste am Termin) bestätigen oder ändern | Offen |
 
 **Hinweise für die Arbeit**
