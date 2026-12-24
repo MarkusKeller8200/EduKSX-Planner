@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat – EduKSX-Planner
 
-Stand: **2026-12-24** – Modul `planner` umgesetzt, Pull Request offen, kein Release.
+Stand: **2026-12-24** – Modul `planner` umgesetzt und in `main` (PR #8), kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
@@ -11,7 +11,7 @@ danach wird er geschlossen.
 
 **Stand Code und CI**
 
-- Das Modul liegt auf dem Branch `claude/project-thread-94scuo`; bis zum Merge enthält `main` nur die Konzepte.
+- Das Modul liegt in `main`. Lokal läuft es als Container `eduksx-planner` (`docker-lokal.ps1`, DEPLOY.md).
 - Noch kein Release. Nächstes nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check`; lokal testen mit `docker-lokal.ps1` (DEPLOY.md).
 
@@ -31,7 +31,9 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 | Punkt | Status |
 | --- | --- |
-| Nach dem Merge: Secret `BLUEPRINT_ADMIN_TOKEN` eintragen und Workflow «Einstellungen anwenden» starten (Rulesets, Topics, Pages, Dependabot) | Offen |
+| Secret `BLUEPRINT_ADMIN_TOKEN` eintragen | Erledigt |
+| Einstellungen «von Hand» gemäss Blueprint setzen (Kennungen in `.github/blueprint.toml` › `[konformitaet]`) | Erledigt |
+| Token für dieses Repository freigeben («Repository access», «Administration: Read and write»), danach Workflow «Einstellungen anwenden» starten (Rulesets, Topics, Pages, Dependabot); der Probelauf vom 2026-12-24 meldet dafür noch 403 | Offen |
 | PL7 (eine Anwendung, zwei Schemas) und PL8 (Checkliste am Termin) bestätigen oder ändern | Offen |
 
 **Hinweise für die Arbeit**
