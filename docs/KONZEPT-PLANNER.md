@@ -49,8 +49,8 @@ oder auslassen.
 | PL5 | Zeitpunkte und Intervalle steuern die Auswahl der Zeitregeln | ja (bisher Flow E17) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | PL6 | Periode und Intervall | getrennt mit Verknüpfung: Intervall = wann genau, Periode = Häufigkeit pro Jahr; mehrjährig als «alle n Jahre ab Jahr» (bisher Flow E19) | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
 | PL7 | Technischer Aufbau | eine Anwendung mit dem Datenbankschema `planner`; `staffing` ist eine eigene Anwendung (folgt aus PL3) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
-| PL8 | Teilaufgaben eines Termins | vorläufig umgesetzt: kurze Checkliste am Termin; mehrstufige Abläufe über die Verknüpfung mit `flow` | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
-| PL9 | Datenlizenz (MV8 W10) | vorläufig umgesetzt: Die Daten einer Instanz sind nicht zur Weiternutzung freigegeben; steht unter «Rechtliches» und in der Fusszeile | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
+| PL8 | Teilaufgaben eines Termins | kurze Checkliste am Termin; mehrstufige Abläufe über die Verknüpfung mit `flow` | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
+| PL9 | Datenlizenz (MV8 W10) | Die Daten einer Instanz sind nicht zur Weiternutzung freigegeben; steht unter «Rechtliches» und in der Fusszeile | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
 
 ## 4. Abgleich mit EduKSX-Architektur
 
@@ -156,7 +156,6 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| PL8 (Teilaufgaben) und PL9 (Datenlizenz): umgesetzt nach Empfehlung, zu bestätigen | EMPFOHLEN | Offen |
 | Grenzen der Semester und Trimester sind im Prototyp Annahmen | ZU PRÜFEN | Offen |
 | Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung | OFFEN | Offen |
 | Für die Jahresplanung selbst gibt es noch keinen eigenen Prototyp, nur den Kalender in EduKSX-Flow | OFFEN | Offen |
@@ -172,6 +171,7 @@ Gemeinsame Prüfpunkte aller Module:
 
 ## 10. Verlauf
 
+- 2026-12-24: PL8 (Checkliste am Termin) und PL9 (Datenlizenz) per Kachel bestätigt.
 - 2026-12-24: `staffing` in das eigene Repository EduKSX-Staffing verschoben (Entscheid von Markus); PL3 ersetzt, PL7 damit geklärt. PL9
   (Datenlizenz) als Empfehlung ergänzt.
 - 2026-12-24: Modul `planner` erstmals umgesetzt (Auftrag von Markus im Projekt); PL7 und PL8 vorläufig nach Empfehlung.

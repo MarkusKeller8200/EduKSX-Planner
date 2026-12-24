@@ -19,7 +19,6 @@
 
 | Punkt | Wo | Status |
 | --- | --- | --- |
-| PL8 und PL9 bestätigen (umgesetzt nach Empfehlung) | KONZEPT-PLANNER §3 | Offen |
 | Passkey und OIDC | #4 | Offen |
 | Mandantentrennung in der Datenbank | #5 | Offen |
 | Aufbewahrungsfristen | #6 | Offen |
