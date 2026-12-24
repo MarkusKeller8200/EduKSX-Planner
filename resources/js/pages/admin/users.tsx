@@ -35,6 +35,13 @@ type User = {
     self: boolean;
 };
 
+type TrashedUser = {
+    id: string;
+    name: string;
+    email: string;
+    erased_on: string;
+};
+
 /** Was die Rolle darf; Einzelheiten in docs/ROLLEN-RECHTE.md */
 const ROLE_HINTS: Record<string, string> = {
     reader: 'Kalender ansehen und abonnieren',
@@ -44,10 +51,12 @@ const ROLE_HINTS: Record<string, string> = {
 
 export default function AdminUsers({
     users,
+    trash,
     roles,
     initial,
 }: {
     users: User[];
+    trash: TrashedUser[];
     roles: Record<string, string>;
     initial: { name: string; password: string } | null;
 }) {
@@ -55,6 +64,7 @@ export default function AdminUsers({
     const [creating, setCreating] = useState(false);
     const [resetting, setResetting] = useState<User | null>(null);
     const [locking, setLocking] = useState<User | null>(null);
+    const [deleting, setDeleting] = useState<User | null>(null);
     const update = (
         user: User,
         changes: { role?: string; active?: boolean },
@@ -184,6 +194,13 @@ export default function AdminUsers({
                                                           active: true,
                                                       }),
                                               },
+                                        {
+                                            id: 'delete',
+                                            label: 'Löschen',
+                                            destructive: true,
+                                            disabled: user.self,
+                                            onSelect: () => setDeleting(user),
+                                        },
                                     ]}
                                 />
                             </TableCell>
@@ -191,6 +208,7 @@ export default function AdminUsers({
                     ))}
                 </TableBody>
             </Table>
+            {trash.length > 0 ? <Trash users={trash} /> : null}
             <section aria-labelledby="rollen" className="text-sm">
                 <h2 id="rollen" className="mb-2 text-lg font-semibold">
                     Rollen
@@ -237,7 +255,78 @@ export default function AdminUsers({
                     }
                 }}
             />
+            <AlertDialog
+                open={deleting !== null}
+                onOpenChange={(open) => (open ? undefined : setDeleting(null))}
+                title={`Konto von ${deleting?.name ?? ''} löschen?`}
+                description="Für Personen, die die Schule verlassen. Sie werden sofort abgemeldet. Das Konto lässt sich noch 30 Tage lang wiederherstellen, danach verschwindet es samt Kalender-Abos."
+                confirmLabel="Löschen"
+                onConfirm={() =>
+                    router.delete(`/admin/benutzer/${deleting?.id}`)
+                }
+            />
         </AppLayout>
+    );
+}
+
+/** Gelöschte Konten bis zum Ablauf der Frist */
+function Trash({ users }: { users: TrashedUser[] }) {
+    const [erasing, setErasing] = useState<TrashedUser | null>(null);
+
+    return (
+        <section aria-labelledby="geloescht" className="text-sm">
+            <h2 id="geloescht" className="mb-2 text-lg font-semibold">
+                Gelöschte Konten
+            </h2>
+            <ul className="divide-y divide-border">
+                {users.map((user) => (
+                    <li
+                        key={user.id}
+                        className="flex flex-wrap items-center justify-between gap-2 py-2"
+                    >
+                        <div>
+                            <p className="font-medium">{user.name}</p>
+                            <p className="break-all text-muted-foreground">
+                                {user.email}, endgültig gelöscht am{' '}
+                                {formatDayShort(user.erased_on)}
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                aria-label={`Wiederherstellen: ${user.name}`}
+                                onClick={() =>
+                                    router.post(
+                                        `/admin/benutzer/${user.id}/wiederherstellen`,
+                                    )
+                                }
+                            >
+                                Wiederherstellen
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                aria-label={`Endgültig löschen: ${user.name}`}
+                                onClick={() => setErasing(user)}
+                            >
+                                Endgültig löschen
+                            </Button>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+            <AlertDialog
+                open={erasing !== null}
+                onOpenChange={(open) => (open ? undefined : setErasing(null))}
+                title={`Konto von ${erasing?.name ?? ''} endgültig löschen?`}
+                description="Zum Beispiel, wenn die Person die Löschung verlangt. Das lässt sich nicht rückgängig machen. Ihre Termine bleiben ohne Namen bestehen."
+                confirmLabel="Endgültig löschen"
+                onConfirm={() =>
+                    router.delete(`/admin/benutzer/${erasing?.id}/endgueltig`)
+                }
+            />
+        </section>
     );
 }
 

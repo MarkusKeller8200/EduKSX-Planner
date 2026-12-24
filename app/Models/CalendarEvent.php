@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Calendar\EventType;
 use App\Models\Concerns\BelongsToOrganization;
+use App\Models\Concerns\HasTrash;
 use App\Models\Concerns\TracksUsers;
 use App\Planner\HolidayRule;
 use App\Planner\Schedule;
@@ -17,9 +18,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Termin mit Zeitregel; die Vorkommen werden berechnet, nie gespeichert (PLN-F-01).
@@ -55,7 +54,7 @@ use Illuminate\Support\Facades\Auth;
 class CalendarEvent extends Model
 {
     /** @use HasFactory<CalendarEventFactory> */
-    use BelongsToOrganization, HasFactory, HasUuids, OptimisticLocking, RecordsDataChanges, SoftDeletes, TracksUsers;
+    use BelongsToOrganization, HasFactory, HasTrash, HasUuids, OptimisticLocking, RecordsDataChanges, TracksUsers;
 
     /** @var list<string> */
     protected $fillable = ['event_type', 'title', 'calendar_area_id', 'calendar_source_id', 'time_rule', 'only_year', 'every_years', 'cycle_start_year', 'holiday_rule', 'starts_at', 'ends_at', 'location', 'flow_template_code', 'note'];
@@ -67,15 +66,6 @@ class CalendarEvent extends Model
     protected function casts(): array
     {
         return ['event_type' => EventType::class, 'holiday_rule' => HolidayRule::class, 'time_rule' => 'array', 'only_year' => 'integer', 'every_years' => 'integer', 'cycle_start_year' => 'integer', 'lock_version' => 'integer'];
-    }
-
-    protected static function booted(): void
-    {
-        // Papierkorb: Wer gelöscht hat, steht in der Zeile, bis die Frist abläuft
-        static::softDeleted(function (self $event): void {
-            $user = Auth::user();
-            $event->newQueryWithoutScopes()->whereKey($event->id)->update(['deleted_by_id' => $user instanceof User ? $user->id : null]);
-        });
     }
 
     /** @return BelongsTo<CalendarArea, $this> */

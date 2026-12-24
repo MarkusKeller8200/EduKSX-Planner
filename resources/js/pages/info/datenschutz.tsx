@@ -21,6 +21,13 @@ export default function Privacy() {
                         der letzten Anmeldung.
                     </li>
                     <li>
+                        Passkey (freiwillig): öffentlicher Schlüssel,
+                        Bezeichnung, Tag der Einrichtung und der letzten
+                        Nutzung. Fingerabdruck und Gesicht bleiben auf dem
+                        Gerät. Je nach Gerät liegt der Passkey zusätzlich beim
+                        Anbieter, z. B. Apple, Google oder Microsoft.
+                    </li>
+                    <li>
                         Verlauf: welches Konto wann einen Termin, ein Schuljahr
                         oder einen Katalog geändert oder etwas als erledigt
                         vermerkt hat.
@@ -53,9 +60,16 @@ export default function Privacy() {
                         Sitzungen: enden nach Untätigkeit oder beim Abmelden.
                     </li>
                     <li>
-                        Fristen für Konten, Verlauf und Sicherheitsprotokoll
-                        legt die Schule fest.
+                        Konten: bis die Administration sie beim Austritt löscht,
+                        danach 30 Tage wiederherstellbar. Auf Gesuch der Person
+                        sofort. Termine bleiben ohne Bezug auf die Person
+                        bestehen.
                     </li>
+                    <li>
+                        Verlauf: solange der Termin, das Schuljahr oder der
+                        Katalogeintrag besteht.
+                    </li>
+                    <li>Sicherheitsprotokoll: 1 Jahr.</li>
                 </ul>
             </InfoSection>
             <InfoSection id="weitergabe" title="Weitergabe">

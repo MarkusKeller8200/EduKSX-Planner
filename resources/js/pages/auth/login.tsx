@@ -1,6 +1,13 @@
 import { router } from '@inertiajs/react';
-import { Alert, LoginForm, type LoginValues } from '@eduksx/ui';
+import { Alert, Button, LoginForm, type LoginValues } from '@eduksx/ui';
+import { KeyRound } from '@eduksx/ui/lucide';
+import { useState } from 'react';
 import AuthLayout from '@/layouts/auth-layout';
+import {
+    PasskeyError,
+    passkeysSupported,
+    signInWithPasskey,
+} from '@/lib/passkey';
 
 /** Meldet an; bei einem Fehler kommt die Meldung des Servers zurück, sonst folgt der zweite Faktor. */
 const signIn = ({ benutzer, passwort }: LoginValues) =>
@@ -18,7 +25,13 @@ const signIn = ({ benutzer, passwort }: LoginValues) =>
         );
     });
 
-export default function Login({ enabled }: { enabled: boolean }) {
+export default function Login({
+    enabled,
+    passkeys,
+}: {
+    enabled: boolean;
+    passkeys: boolean;
+}) {
     return (
         <AuthLayout
             title="Anmelden"
@@ -30,11 +43,14 @@ export default function Login({ enabled }: { enabled: boolean }) {
             }
         >
             {enabled ? (
-                <LoginForm
-                    onSubmit={signIn}
-                    userLabel="E-Mail"
-                    submitLabel="Weiter"
-                />
+                <>
+                    <LoginForm
+                        onSubmit={signIn}
+                        userLabel="E-Mail"
+                        submitLabel="Weiter"
+                    />
+                    {passkeys && passkeysSupported() ? <PasskeyLogin /> : null}
+                </>
             ) : (
                 <Alert variant="warning">
                     Die Anmeldung mit lokalen Konten ist ausgeschaltet. Bitte
@@ -42,5 +58,51 @@ export default function Login({ enabled }: { enabled: boolean }) {
                 </Alert>
             )}
         </AuthLayout>
+    );
+}
+
+function PasskeyLogin() {
+    const [error, setError] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+    const start = async (): Promise<void> => {
+        setBusy(true);
+        setError(null);
+        try {
+            const response = await signInWithPasskey();
+            router.post(
+                '/anmelden/passkey',
+                { response },
+                {
+                    onError: (errors) =>
+                        setError(Object.values(errors)[0] ?? null),
+                    onFinish: () => setBusy(false),
+                },
+            );
+        } catch (reason) {
+            setError(
+                reason instanceof PasskeyError
+                    ? reason.message
+                    : 'Keine Verbindung. Bitte nochmals versuchen.',
+            );
+            setBusy(false);
+        }
+    };
+
+    return (
+        <div className="flex flex-col gap-4 border-t border-border pt-6">
+            {error ? (
+                <Alert variant="destructive" announce>
+                    {error}
+                </Alert>
+            ) : null}
+            <Button
+                variant="outline"
+                icon={<KeyRound aria-hidden />}
+                loading={busy}
+                onClick={() => void start()}
+            >
+                Mit Passkey anmelden
+            </Button>
+        </div>
     );
 }

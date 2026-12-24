@@ -179,6 +179,7 @@ final class CalendarTest extends TestCase
         $this->travel(2)->days();
         $this->artisan('planner:aufraeumen');
         $this->assertDatabaseMissing('calendar_events', ['id' => $event->id]);
+        $this->assertDatabaseMissing('data_changes', ['subject_id' => $event->id]);   // Historie so lange wie das Objekt
     }
 
     public function test_preview_explains_the_rule(): void

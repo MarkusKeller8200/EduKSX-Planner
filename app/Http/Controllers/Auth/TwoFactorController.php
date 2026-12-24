@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Auth\SignIn;
 use App\Auth\TwoFactor;
 use App\Auth\TwoFactorThrottle;
-use App\Calendar\CalendarReader;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
@@ -12,7 +12,6 @@ use EduKSX\Core\Auth\Totp;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -131,13 +130,8 @@ class TwoFactorController extends Controller
     private function signIn(Request $request, User $user): RedirectResponse
     {
         TwoFactorThrottle::clear($user, $request->ip());
-        $this->twoFactor->forgetPending($request);
-        Auth::login($user);
-        $request->session()->regenerate();
-        $request->session()->put(TwoFactor::SESSION_CONFIRMED, now()->getTimestamp());
-        $user->forceFill(['last_login_on' => CalendarReader::today()])->save();
         LocalLogin::log('login.succeeded', $user->organization_id, new Actor('user', $user->id));
 
-        return redirect()->intended(route('home'));
+        return SignIn::complete($request, $user);
     }
 }

@@ -9,6 +9,7 @@ use App\Support\DatabaseSchema;
 use App\Support\Organization;
 use App\Support\PlannerSettings;
 use EduKSX\Core\Access\Abilities;
+use EduKSX\Core\Erasure\ErasureRegister;
 use EduKSX\Core\Settings\Settings;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandStarting;
@@ -29,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         PlannerTables::register();
+        // Nach dem Zurückspielen einer Sicherung verschwinden gelöschte Konten wieder (Löschregister)
+        ErasureRegister::targets('account', ['users.id', 'auth_passkeys.account_id', 'calendar_subscriptions.created_by_id']);
         Abilities::registerGates(fn (mixed $user): array => $user instanceof User && $user->organization_id === Organization::id() ? $user->roleNames() : []);
         Model::preventLazyLoading(! $this->app->isProduction());
 
@@ -38,6 +41,10 @@ class AppServiceProvider extends ServiceProvider
                 DatabaseSchema::ensure();
             }
         });
+
+        RateLimiter::for('passkey', fn (Request $request): array => [
+            Limit::perMinute(20)->by('passkey:'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
+        ]);
 
         // Kalender-Abos: je Adresse des Abrufs und für die ganze Instanz begrenzt (Token sind nicht erratbar)
         RateLimiter::for('subscription', fn (Request $request): array => [

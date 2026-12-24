@@ -118,9 +118,9 @@ Offene bzw. abweichende Punkte der ersten Umsetzung; alles Übrige entspricht de
 | Schuljahr | Bis `connect` produktiv ist, führt `planner` Beginn und Ende befristet selbst, mit Platz für die `platform_id` | Im Test |
 | PLN-F-11 Ablaufvorlage aus `flow` | Code am Termin mit Link; den Stand meldet `flow` als Frist über die API. Eine Abfrage bei `flow` fehlt, solange es dort keine Schnittstelle gibt | In Arbeit |
 | PLN-F-14 Fristen der Einsatzplanung | Andere Module melden Fristen über `/api/v1/org/external-deadlines`; `staffing` nutzt sie, sobald es gebaut ist | Im Test |
-| Anmeldung (G-05) | lokale Konten mit Passwort und zweitem Faktor; Passkey (AN13) und OIDC (AN12) folgen | In Arbeit |
+| Anmeldung (G-05) | lokale Konten mit Passwort und zweitem Faktor, dazu freiwillig Passkeys (AN7). Offen: Passkey-Pflicht (AN13; sie braucht einmalige Links per Mail, `planner` verschickt keine), OIDC (AN12) und Notfallkonten | In Arbeit |
 | Mandantentrennung (G-06) | eine Instanz je Schule, `organization_id` in jeder Tabelle; keine Row-Level-Security | Offen |
-| Aufbewahrung (G-04) | Papierkorb 30 Tage, Meldungen 30 bzw. 90 Tage; Fristen für Konten und Änderungsprotokoll fehlen | Offen |
+| Aufbewahrung (G-04) | Fristen je Tabelle nach DB-Guideline B3 und B9 umgesetzt ([DATENSCHUTZ.md](DATENSCHUTZ.md) §2); die rechtliche Prüfung steht aus | Im Test |
 
 ## 7. Prüfpunkte vor dem Echtbetrieb
 
@@ -137,7 +137,7 @@ Gemeinsame Prüfpunkte aller Module:
 | G-01 | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nach IDG Kanton Zürich geprüft; Verzeichnis der Bearbeitungstätigkeiten nachgeführt. | Datenschutz | Offen |
 | G-02 | ISDS-Konzept (Schutzbedarf, Massnahmen) erstellt; Personendaten nur so viele wie nötig (Datenminimierung). | Datenschutz | Offen |
 | G-03 | Datenhaltung und Sicherungen in der Schweiz; Auftragsbearbeitungsvertrag mit dem Betreiber. | Datenschutz | Offen |
-| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Offen |
+| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Im Test |
 | G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | In Arbeit |
 | G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Offen |
 | G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Im Test |
@@ -156,8 +156,8 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| Grenzen der Semester und Trimester sind im Prototyp Annahmen | ZU PRÜFEN | Offen |
-| Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung | OFFEN | Offen |
+| Grenzen der Semester und Trimester sind im Prototyp Annahmen; in der Anwendung trägt sie jede Schule beim Schuljahr selbst ein, die Vorschläge prüft sie | ZU PRÜFEN | Im Test |
+| Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung. Annahme vom 24.12.2026, nicht beschlossen: Sie wird nicht mitgeliefert, eine Schule legt sie bei Bedarf unter «Kataloge» an | OFFEN | Offen |
 | Für die Jahresplanung selbst gibt es noch keinen eigenen Prototyp, nur den Kalender in EduKSX-Flow | OFFEN | Offen |
 
 ## 9. Quellen

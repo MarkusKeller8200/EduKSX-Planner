@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Eigenes Konto: Angaben ansehen und Passwort ändern. */
+/** Eigenes Konto: Angaben ansehen, Passwort ändern, Passkeys führen. */
 class AccountController extends Controller
 {
     public function show(Request $request): Response
@@ -20,7 +21,10 @@ class AccountController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        return Inertia::render('account', ['email' => $user->email, 'must_change' => $user->must_change_password]);
+        return Inertia::render('account', [
+            'email' => $user->email, 'must_change' => $user->must_change_password,
+            'passkeys' => Passkeys::available() ? Passkeys::forOwner($user->id) : null,
+        ]);
     }
 
     public function update(Request $request): RedirectResponse

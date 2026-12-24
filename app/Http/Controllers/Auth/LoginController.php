@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\Organization;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Auth\LoginThrottle;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
@@ -22,7 +23,7 @@ use Inertia\Response;
 
 /**
  * Anmeldung mit lokalem Konto: Schritt 1 Passwort, Schritt 2 Code bzw. beim ersten Mal die Einrichtung
- * (TwoFactorController). Versuche begrenzt, Texte generisch, Ereignisse im Sicherheitsprotokoll (nur IDs). Keine
+ * (TwoFactorController); mit Passkey beides in einem (PasskeyController). Versuche begrenzt, Texte generisch, Ereignisse im Sicherheitsprotokoll (nur IDs). Keine
  * Registrierung und kein Zurücksetzen per Mail: Konten legt die Administration oder planner:konto-anlegen an.
  */
 class LoginController extends Controller
@@ -31,7 +32,7 @@ class LoginController extends Controller
     {
         Inertia::clearHistory();   // auch wenn die Sitzung von aussen endete
 
-        return Inertia::render('auth/login', ['enabled' => (bool) config('eduksx.auth.local')]);
+        return Inertia::render('auth/login', ['enabled' => (bool) config('eduksx.auth.local'), 'passkeys' => Passkeys::available()]);
     }
 
     public function store(Request $request): RedirectResponse

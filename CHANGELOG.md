@@ -19,3 +19,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Docker-Image und Skript `docker-lokal.ps1` für den Betrieb auf dem eigenen Rechner; das Einmalpasswort steht in einer Datei.
 - Eigene Seite «Impressum» mit Angaben aus den Einstellungen, Seite «Rechtliches» mit Datenlizenz, alle Pflichtlinks in der
   Fusszeile. Bei der Anmeldung lässt sich das Passwort anzeigen.
+- Anmeldung mit Passkey: Fingerabdruck, Gesicht oder PIN statt Passwort und Code. Einrichten unter «Mein Konto», freiwillig (#4).
+- Konten lassen sich löschen und 30 Tage lang wiederherstellen; auf Gesuch der Person sofort endgültig. Verlauf und Protokolle haben
+  jetzt Fristen (#6).
+- Hilfe nach Rolle gegliedert, mit Bildern in Hell und Dunkel (#14).

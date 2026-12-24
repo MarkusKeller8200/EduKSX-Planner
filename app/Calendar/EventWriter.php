@@ -53,7 +53,6 @@ final class EventWriter
     public function restore(CalendarEvent $event): void
     {
         DB::transaction(function () use ($event): void {
-            $event->deleted_by_id = null;
             $event->restore();
             Outbox::record('planner.calendar_event.created', $event->organization_id, $event->id, ['calendar_event_id' => $event->id]);
         });
