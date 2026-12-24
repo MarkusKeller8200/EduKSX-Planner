@@ -13,7 +13,7 @@ EduKSX-Planner führt den Jahreskalender der Schule: Ferien, unterrichtsfreie Ta
 Andere Module lesen diese Termine, statt sie selbst zu führen.
 
 **Nichtziele:** kein Schuljahr als Stammdaten (→ `connect`), keine Abläufe (→ `flow`), keine Lektionen und Ersatzstundenpläne
-(→ `timetable`), keine Stoffplanung des Unterrichts, keine Einsätze und Stellvertretungen (→ Modul `staffing` in diesem Repo).
+(→ `timetable`), keine Stoffplanung des Unterrichts, keine Einsätze und Stellvertretungen (→ `staffing`).
 
 ## 2. Ablauf
 
@@ -44,12 +44,13 @@ oder auslassen.
 | --- | --- | --- | --- | --- |
 | PL1 | Aufgabe des Moduls | Jahreskalender und Jahresplanung je Schuljahr | BESCHLOSSEN 26.11.2026 (Architektur #112, #115) | Erledigt 🟢 |
 | PL2 | Jahreskalender aus dem Flow-Prototyp | kommt vollständig hierher: Termine, Ferien, Zeitregeln, Ansichten | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
-| PL3 | Einsatzplanung | ein Repo, zwei Module: `planner` und `staffing` behalten getrennte Schlüssel und Konzepte | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
+| PL3 | Einsatzplanung | eigenes Repo [EduKSX-Staffing](https://github.com/MarkusKeller8200/EduKSX-Staffing), Schlüssel `staffing` (ersetzt den Entscheid vom gleichen Tag, ein Repo mit zwei Modulen) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | PL4 | Zeitarten | wie oben, Ferien werden benötigt | BESCHLOSSEN 19.11.2026 | Erledigt 🟢 |
 | PL5 | Zeitpunkte und Intervalle steuern die Auswahl der Zeitregeln | ja (bisher Flow E17) | BESCHLOSSEN 24.11.2026 | Erledigt 🟢 |
 | PL6 | Periode und Intervall | getrennt mit Verknüpfung: Intervall = wann genau, Periode = Häufigkeit pro Jahr; mehrjährig als «alle n Jahre ab Jahr» (bisher Flow E19) | BESCHLOSSEN 10.12.2026 | Erledigt 🟢 |
-| PL7 | Technischer Aufbau der zwei Module | vorläufig umgesetzt: eine Anwendung, je Modul ein Datenbankschema (`planner`, später `staffing`); Alternative: zwei Anwendungen im selben Repo | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
+| PL7 | Technischer Aufbau | eine Anwendung mit dem Datenbankschema `planner`; `staffing` ist eine eigene Anwendung (folgt aus PL3) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | PL8 | Teilaufgaben eines Termins | vorläufig umgesetzt: kurze Checkliste am Termin; mehrstufige Abläufe über die Verknüpfung mit `flow` | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
+| PL9 | Datenlizenz (MV8 W10) | vorläufig umgesetzt: Die Daten einer Instanz sind nicht zur Weiternutzung freigegeben; steht unter «Rechtliches» und in der Fusszeile | EMPFOHLEN (Annahme der Umsetzung, Entscheid von Markus offen) | Offen |
 
 ## 4. Abgleich mit EduKSX-Architektur
 
@@ -155,7 +156,7 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| PL7 (Aufbau) und PL8 (Teilaufgaben): umgesetzt nach Empfehlung, zu bestätigen | EMPFOHLEN | Offen |
+| PL8 (Teilaufgaben) und PL9 (Datenlizenz): umgesetzt nach Empfehlung, zu bestätigen | EMPFOHLEN | Offen |
 | Grenzen der Semester und Trimester sind im Prototyp Annahmen | ZU PRÜFEN | Offen |
 | Rolle «LB» in der Jahresplanung ICT: Bezeichnung und Zuordnung | OFFEN | Offen |
 | Für die Jahresplanung selbst gibt es noch keinen eigenen Prototyp, nur den Kalender in EduKSX-Flow | OFFEN | Offen |
@@ -171,6 +172,8 @@ Gemeinsame Prüfpunkte aller Module:
 
 ## 10. Verlauf
 
+- 2026-12-24: `staffing` in das eigene Repository EduKSX-Staffing verschoben (Entscheid von Markus); PL3 ersetzt, PL7 damit geklärt. PL9
+  (Datenlizenz) als Empfehlung ergänzt.
 - 2026-12-24: Modul `planner` erstmals umgesetzt (Auftrag von Markus im Projekt); PL7 und PL8 vorläufig nach Empfehlung.
 - 2026-12-24: Konzeptentwurf aus der Modulkarte der Architektur und dem Kalender des Flow-Prototyps 0.17.5 zusammengeführt; PL2 und
   PL3 per Kachel entschieden.

@@ -42,7 +42,7 @@ return [
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
-            // eigenes Schema je Modul (KONZEPT-STACK ST6); «staffing» erhält später sein eigenes
+            // eigenes Schema je Modul (KONZEPT-STACK ST6)
             'search_path' => env('DB_SCHEMA', 'planner'),
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],

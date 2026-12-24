@@ -137,7 +137,7 @@ final class AccessTest extends TestCase
     /** Jede Adresse ausser der ausdrücklich öffentlichen verlangt eine Anmeldung. */
     public function test_every_other_page_requires_a_sign_in(): void
     {
-        $public = ['up', 'ready', 'health', 'robots.txt', 'sitemap.xml', 'llms.txt', 'version.json', 'anmelden', 'ical', 'hilfe', 'datenschutz', 'barrierefreiheit', 'ki-hinweise', 'entwickler', 'impressum', 'versionen', 'lizenzen', 'api/docs', 'openapi', 'sitemap', 'storage', 'security.txt', '.well-known', '{fallbackPlaceholder}'];
+        $public = ['up', 'ready', 'health', 'robots.txt', 'sitemap.xml', 'llms.txt', 'version.json', 'anmelden', 'ical', 'hilfe', 'datenschutz', 'barrierefreiheit', 'ki-hinweise', 'entwickler', 'rechtliches', 'impressum', 'versionen', 'lizenzen', 'api/docs', 'openapi', 'sitemap', 'storage', 'security.txt', '.well-known', '{fallbackPlaceholder}'];
         foreach (Route::getRoutes() as $route) {
             $uri = $route->uri();
             if (array_filter($public, fn (string $p): bool => $uri === $p || str_starts_with($uri, $p.'/')) !== []) {

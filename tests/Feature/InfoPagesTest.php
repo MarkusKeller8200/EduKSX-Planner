@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\InfoController;
+use App\Support\PlannerSettings;
+use EduKSX\Core\Settings\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,11 +17,21 @@ final class InfoPagesTest extends TestCase
 
     public function test_public_pages_without_sign_in(): void
     {
-        foreach (['hilfe', 'datenschutz', 'barrierefreiheit', 'ki-hinweise', 'entwickler', 'impressum', 'versionen', 'lizenzen', 'sitemap'] as $page) {
+        foreach (['hilfe', 'datenschutz', 'barrierefreiheit', 'ki-hinweise', 'entwickler', 'rechtliches', 'impressum', 'versionen', 'lizenzen', 'sitemap'] as $page) {
             $this->get("/{$page}")->assertOk()->assertInertia(fn (Page $p) => $p->component("info/{$page}")->where('auth', null)->has('footer.version'));
         }
         $this->get('/api/docs')->assertOk()->assertInertia(fn (Page $p) => $p->component('info/api')->has('spec.endpoints'));
         $this->getJson('/openapi/planner-v1.json')->assertOk()->assertJsonPath('openapi', fn (string $v): bool => str_starts_with($v, '3.'));
+    }
+
+    /** Impressum und Adressen der Fusszeile kommen aus den Einstellungen der Instanz (MV8). */
+    public function test_imprint_and_footer_links_come_from_the_settings(): void
+    {
+        $this->get('/impressum')->assertInertia(fn (Page $p) => $p->where('operator', ['name' => '', 'address' => '', 'contact' => '', 'privacy' => ''])->where('footer.sponsorUrl', 'https://ko-fi.com/markussxch'));
+
+        app(Settings::class)->set([PlannerSettings::OPERATOR['name'] => 'Schule Beispiel'], null);
+        config(['planner.footer.sponsor' => '', 'planner.footer.project_page' => '']);
+        $this->get('/impressum')->assertInertia(fn (Page $p) => $p->where('operator.name', 'Schule Beispiel')->where('footer.sponsorUrl', null)->where('footer.projectPageUrl', null));
     }
 
     public function test_not_found_page_does_not_repeat_the_address(): void

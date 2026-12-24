@@ -1,52 +1,40 @@
-import { useForm } from '@inertiajs/react';
-import { Alert, Button, Field, Input } from '@eduksx/ui';
-import type { FormEvent } from 'react';
+import { router } from '@inertiajs/react';
+import { Alert, LoginForm, type LoginValues } from '@eduksx/ui';
 import AuthLayout from '@/layouts/auth-layout';
 
-export default function Login({ enabled }: { enabled: boolean }) {
-    const form = useForm({ email: '', password: '' });
-    const submit = (event: FormEvent): void => {
-        event.preventDefault();
-        form.post('/anmelden', { onFinish: () => form.reset('password') });
-    };
+/** Meldet an; bei einem Fehler kommt die Meldung des Servers zurück, sonst folgt der zweite Faktor. */
+const signIn = ({ benutzer, passwort }: LoginValues) =>
+    new Promise<string | void>((resolve) => {
+        let message: string | undefined;
+        router.post(
+            '/anmelden',
+            { email: benutzer, password: passwort },
+            {
+                onError: (errors) => {
+                    message = Object.values(errors)[0];
+                },
+                onFinish: () => resolve(message),
+            },
+        );
+    });
 
+export default function Login({ enabled }: { enabled: boolean }) {
     return (
-        <AuthLayout title="Anmelden">
+        <AuthLayout
+            title="Anmelden"
+            description="Mit dem Konto, das Sie von der Administration Ihrer Schule erhalten haben."
+            hint={
+                enabled
+                    ? 'Passwort oder Handy verloren? Die Administration Ihrer Schule setzt den Zugang zurück.'
+                    : undefined
+            }
+        >
             {enabled ? (
-                <form onSubmit={submit} className="flex flex-col gap-4">
-                    <Field label="E-Mail" error={form.errors.email} required>
-                        <Input
-                            type="email"
-                            autoComplete="username"
-                            autoFocus
-                            value={form.data.email}
-                            onChange={(event) =>
-                                form.setData('email', event.target.value)
-                            }
-                        />
-                    </Field>
-                    <Field
-                        label="Passwort"
-                        error={form.errors.password}
-                        required
-                    >
-                        <Input
-                            type="password"
-                            autoComplete="current-password"
-                            value={form.data.password}
-                            onChange={(event) =>
-                                form.setData('password', event.target.value)
-                            }
-                        />
-                    </Field>
-                    <Button type="submit" loading={form.processing}>
-                        Weiter
-                    </Button>
-                    <p className="text-sm text-muted-foreground">
-                        Passwort oder Handy verloren? Die Administration Ihrer
-                        Schule setzt den Zugang zurück.
-                    </p>
-                </form>
+                <LoginForm
+                    onSubmit={signIn}
+                    userLabel="E-Mail"
+                    submitLabel="Weiter"
+                />
             ) : (
                 <Alert variant="warning">
                     Die Anmeldung mit lokalen Konten ist ausgeschaltet. Bitte

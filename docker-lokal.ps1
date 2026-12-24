@@ -36,6 +36,7 @@ $VolumeDaten = 'eduksx-planner-daten'
 $VolumeDb = 'eduksx-planner-db'
 $Repository = 'MarkusKeller8200/EduKSX-Planner'
 $Quelle = "https://github.com/$Repository.git"
+$DateiPasswort = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'EduKSX-Planner-Einmalpasswort.txt'
 $Kopie = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'eduksx-planner-docker'
 
 function Schritt($Text) { Write-Host "`n» $Text" -ForegroundColor Cyan }
@@ -146,7 +147,18 @@ finally {
 Warten $Name 180
 
 Schritt 'Erstes Konto'
-Ausfuehren 'docker' @('exec', '--user', 'www-data', $Name, 'php', 'artisan', 'planner:konto-anlegen', $Konto, 'Administration', '--falls-keines')
+$ausgabe = & docker exec --user www-data $Name php artisan planner:konto-anlegen $Konto Administration --falls-keines
+if ($LASTEXITCODE -ne 0) { throw "Das erste Konto liess sich nicht anlegen: $ausgabe" }
+$ausgabe | Write-Host
+# Einmalpasswort als Datei im Benutzerprofil, bis es in der Anwendung ersetzt ist
+$start = ($ausgabe | Select-String -Pattern '^Startpasswort: (\S+)').Matches
+if ($start) {
+    [IO.File]::WriteAllLines($DateiPasswort, [string[]]@("EduKSX-Planner auf diesem Rechner: http://localhost:$Port/", "E-Mail: $Konto", "Einmalpasswort: $($start[0].Groups[1].Value)", 'Gilt bis zur ersten Anmeldung. Danach diese Datei löschen (das macht auch der nächste Aufruf des Skripts).'), (New-Object Text.UTF8Encoding($true)))
+}
+elseif (Test-Path $DateiPasswort) {
+    $offen = "$('select count(*) from planner.users where must_change_password' | & docker exec --interactive $NameDb psql --quiet --tuples-only --no-align --username planner --dbname planner)".Trim()
+    if ($LASTEXITCODE -eq 0 -and $offen -eq '0') { Remove-Item $DateiPasswort }
+}
 if ($Demo) { Ausfuehren 'docker' @('exec', '--user', 'www-data', $Name, 'php', 'artisan', 'planner:demo') }
 
 # Abbilder früherer Stände wegräumen (nur solche dieses Skripts)
@@ -166,5 +178,6 @@ $adresse = "http://localhost:$Port/"
 Write-Host ''
 Write-Host "Läuft: EduKSX-Planner, $stand, Commit $($commit.Substring(0, 7))" -ForegroundColor Green
 Write-Host "Adresse:       $adresse" -ForegroundColor Green
+if (Test-Path $DateiPasswort) { Write-Host "Einmalpasswort: $DateiPasswort" -ForegroundColor Green }
 Write-Host "Aktualisieren: Skript nochmals aufrufen.  Anhalten: docker stop $Name $NameDb  Starten: docker start $NameDb $Name"
 if (-not $OhneBrowser) { Start-Process $adresse }

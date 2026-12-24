@@ -35,7 +35,7 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 | Einstellungen «von Hand» gemäss Blueprint setzen (Kennungen in `.github/blueprint.toml` › `[konformitaet]`) | Erledigt |
 | Token für dieses Repository freigeben und Workflow «Einstellungen anwenden» ausführen (2026-12-24: 15 erledigt, 0 fehlgeschlagen) | Erledigt |
 | Für einen Server: `APP_URL`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PFAD` in `.github/blueprint.toml` sowie Secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` und Deploy-Key eintragen; für den lokalen Betrieb nicht nötig | Offen |
-| PL7 (eine Anwendung, zwei Schemas) und PL8 (Checkliste am Termin) bestätigen oder ändern | Offen |
+| PL8 (Checkliste am Termin) und PL9 (Datenlizenz: keine Weiternutzung) bestätigen oder ändern | Offen |
 
 **Hinweise für die Arbeit**
 
@@ -66,4 +66,5 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
-- 2026-12-24 (vorläufig, Annahme der Umsetzung): PL7 eine Anwendung mit zwei Schemas, PL8 Checkliste am Termin.
+- 2026-12-24 (vorläufig, Annahme der Umsetzung): PL8 Checkliste am Termin, PL9 Daten nicht zur Weiternutzung freigegeben.
+- Entscheid 2026-12-24: `staffing` liegt im eigenen Repository EduKSX-Staffing (PL3), hier bleibt nur `planner` (PL7).

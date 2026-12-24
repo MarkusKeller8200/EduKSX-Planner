@@ -10,6 +10,9 @@ return [
     'footer' => [
         'repository' => env('PLANNER_REPOSITORY_URL', 'https://github.com/MarkusKeller8200/EduKSX-Planner'),
         'issues' => env('PLANNER_ISSUES_URL', 'https://github.com/MarkusKeller8200/EduKSX-Planner/issues'),
+        // Übersichtsseite und Sponsorseite; leer = kein Link in der Fusszeile
+        'project_page' => env('PLANNER_PROJECT_PAGE_URL', 'https://markuskeller8200.github.io/EduKSX-Planner/'),
+        'sponsor' => env('PLANNER_SPONSOR_URL', 'https://ko-fi.com/markussxch'),
         'build' => env('PLANNER_BUILD', ''),
     ],
 

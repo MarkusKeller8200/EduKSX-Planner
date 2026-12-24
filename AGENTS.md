@@ -61,7 +61,7 @@ Abschluss) stehen im Skill `github-ablauf` (`.claude/skills/github-ablauf/SKILL.
 - Nichtziel: keine Abläufe (Modul flow)
 - Nichtziel: keine Lektionen und Ersatzstundenpläne (Modul timetable)
 - Nichtziel: keine Stoffplanung des Unterrichts
-- Nichtziel: keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, gleiches Repository)
+- Nichtziel: keine Einsätze und Stellvertretungen im Modul planner (Modul staffing, Repository EduKSX-Staffing)
 
 ### KI-Agenten: Sicherheit
 

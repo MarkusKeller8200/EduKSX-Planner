@@ -17,6 +17,8 @@ export type SharedProps = {
         legalHref: string;
         sourceUrl: string;
         issuesUrl: string | null;
+        projectPageUrl: string | null;
+        sponsorUrl: string | null;
     };
     errors: Record<string, string>;
     [key: string]: unknown;

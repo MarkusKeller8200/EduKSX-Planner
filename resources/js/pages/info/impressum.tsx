@@ -1,35 +1,50 @@
-import { Link } from '@inertiajs/react';
-import InfoLayout, { InfoSection, TEXT_LINK } from '@/layouts/info-layout';
+import { Alert } from '@eduksx/ui';
+import InfoLayout, { InfoSection } from '@/layouts/info-layout';
 
-export default function Imprint({ repository }: { repository: string }) {
+type Operator = {
+    name: string;
+    address: string;
+    contact: string;
+    privacy: string;
+};
+
+const LABELS: Record<keyof Operator, string> = {
+    name: 'Betreiberin',
+    address: 'Anschrift',
+    contact: 'Kontakt',
+    privacy: 'Kontakt für den Datenschutz',
+};
+
+/** Angaben zur Betreiberin aus den Einstellungen der Instanz, nie fest im Code (MV8 W8). */
+export default function Imprint({ operator }: { operator: Operator }) {
+    const fields = (Object.keys(LABELS) as (keyof Operator)[]).filter(
+        (field) => operator[field] !== '',
+    );
+
     return (
-        <InfoLayout title="Rechtliches" lead="Wer wofür verantwortlich ist.">
-            <InfoSection id="betrieb" title="Betrieb">
-                <p>
-                    Verantwortlich für diese Instanz und ihre Inhalte ist die
-                    Schule, die sie betreibt. Ihre Kontaktangaben stehen auf der
-                    Website der Schule.
-                </p>
-            </InfoSection>
-            <InfoSection id="programm" title="Programm">
-                <p>
-                    EduKSX-Planner ist freie Software unter der GNU Affero
-                    General Public License, Version 3 oder neuer. Den Quellcode
-                    der laufenden Version öffnet «Quellcode» in der Fusszeile;
-                    das Projekt liegt auf{' '}
-                    <a href={repository} className={TEXT_LINK}>
-                        GitHub
-                    </a>
-                    . Das Programm kommt ohne Gewährleistung.
-                </p>
-                <p>
-                    Verwendete Software Dritter nennt die Seite{' '}
-                    <Link href="/lizenzen" className={TEXT_LINK}>
-                        Lizenzen
-                    </Link>
-                    .
-                </p>
-            </InfoSection>
+        <InfoLayout title="Impressum" lead="Wer diese Instanz betreibt.">
+            {fields.length < Object.keys(LABELS).length ? (
+                <Alert variant="info">
+                    {fields.length === 0
+                        ? 'Die Angaben zur Betreiberin sind noch nicht erfasst.'
+                        : 'Die Angaben zur Betreiberin sind noch nicht vollständig.'}{' '}
+                    Die Administration ergänzt sie in den Einstellungen.
+                </Alert>
+            ) : null}
+            {fields.length > 0 ? (
+                <InfoSection id="betrieb" title="Betrieb">
+                    <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
+                        {fields.map((field) => (
+                            <div key={field} className="contents">
+                                <dt className="font-medium">{LABELS[field]}</dt>
+                                <dd className="break-words">
+                                    {operator[field]}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </InfoSection>
+            ) : null}
         </InfoLayout>
     );
 }

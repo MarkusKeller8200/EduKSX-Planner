@@ -16,4 +16,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Export als ICS und persönliche Kalender-Abos je Rolle.
 - REST-API für andere Module mit Servicekonten, Fristen anderer Module und Ereignisse bei Änderungen.
 - Lokale Konten mit zweitem Faktor, drei Rollen, Kataloge, Einstellungen und Papierkorb.
-- Docker-Image und Skript `docker-lokal.ps1` für den Betrieb auf dem eigenen Rechner.
+- Docker-Image und Skript `docker-lokal.ps1` für den Betrieb auf dem eigenen Rechner; das Einmalpasswort steht in einer Datei.
+- Eigene Seite «Impressum» mit Angaben aus den Einstellungen, Seite «Rechtliches» mit Datenlizenz, alle Pflichtlinks in der
+  Fusszeile. Bei der Anmeldung lässt sich das Passwort anzeigen.

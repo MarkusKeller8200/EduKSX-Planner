@@ -1,14 +1,13 @@
 # EduKSX-Planner
 
-Jahresplanung und Einsatzplanung. Teil der EduKSX-Plattform.
+Jahresplanung für Schulen. Teil der EduKSX-Plattform.
 
-Dieses Repository enthält zwei Module: **planner** plant das Schuljahr mit Ferien, Anlässen und Fristen, **staffing** plant
-Stellen, Pensen und Einsätze der Mitarbeitenden.
+Das Modul `planner` plant das Schuljahr mit Ferien, Anlässen und Fristen. Stellen, Pensen und Einsätze plant
+[EduKSX-Staffing](https://github.com/MarkusKeller8200/EduKSX-Staffing).
 
 | Modul | Stand | Status |
 | --- | --- | --- |
 | `planner` | Erste Umsetzung, bereit zum Testen; noch nicht für den Echtbetrieb | Im Test |
-| `staffing` | Konzept, kein Code | Offen |
 
 ## Was planner kann
 
@@ -28,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File .\docker-lokal.ps1 -Demo
 ```
 
 Das Skript holt den Stand von GitHub, baut das Abbild, startet «eduksx-planner» auf <http://localhost:4200/> und zeigt beim
-ersten Mal das Startpasswort. Einen offenen Pull Request testet `-PullRequest <Nummer>`. Mehr dazu in [DEPLOY.md](DEPLOY.md).
+ersten Mal das Startpasswort. Es steht auch in einer Datei, bis es geändert ist. Einen offenen Pull Request testet `-PullRequest <Nummer>`. Mehr dazu in [DEPLOY.md](DEPLOY.md).
 
 ## Entwickeln
 
@@ -45,8 +44,6 @@ composer ci:check           # alle Prüfungen
 ## Dokumentation
 
 - [Konzept Jahresplanung (Modul `planner`)](docs/KONZEPT-PLANNER.md)
-- [Konzept Einsatzplanung (Modul `staffing`)](docs/KONZEPT-STAFFING.md) und
-  [Fachregeln, Kanton Zürich](docs/ANFORDERUNGEN-STAFFING.md)
 - [Rollen und Rechte](docs/ROLLEN-RECHTE.md), [Datenschutz](docs/DATENSCHUTZ.md), [Lizenzen](docs/LIZENZEN.md)
 - [Projektstand](docs/PROJEKTSTAND.md), [Übergabe](docs/UEBERGABE.md), [Mitarbeiten](CONTRIBUTING.md)
 

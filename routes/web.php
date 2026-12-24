@@ -20,7 +20,8 @@ Route::get('datenschutz', [InfoController::class, 'page'])->defaults('page', 'da
 Route::get('barrierefreiheit', [InfoController::class, 'page'])->defaults('page', 'barrierefreiheit')->name('info.accessibility');
 Route::get('ki-hinweise', [InfoController::class, 'page'])->defaults('page', 'ki-hinweise')->name('info.ai');
 Route::get('entwickler', [InfoController::class, 'page'])->defaults('page', 'entwickler')->name('info.developers');
-Route::get('impressum', [InfoController::class, 'page'])->defaults('page', 'impressum')->name('info.imprint');
+Route::get('rechtliches', [InfoController::class, 'page'])->defaults('page', 'rechtliches')->name('info.legal');
+Route::get('impressum', [InfoController::class, 'imprint'])->name('info.imprint');
 Route::get('versionen', [InfoController::class, 'versions'])->name('info.versions');
 Route::get('lizenzen', [InfoController::class, 'licenses'])->name('info.licenses');
 Route::get('api/docs', [InfoController::class, 'api'])->name('info.api');

@@ -168,8 +168,13 @@ export const PUBLIC_PAGES: PublicPage[] = [
     },
     {
         label: 'Rechtliches',
+        href: '/rechtliches',
+        description: 'Nutzung, Lizenz des Programms und der Daten',
+    },
+    {
+        label: 'Impressum',
         href: '/impressum',
-        description: 'Verantwortliche Stelle und Lizenz',
+        description: 'Wer diese Instanz betreibt',
     },
     {
         label: 'Sitemap',

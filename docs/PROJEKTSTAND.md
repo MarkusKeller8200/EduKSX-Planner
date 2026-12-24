@@ -1,7 +1,7 @@
 # EduKSX-Planner – Projektstand
 
-> Stand 2026-12-24: Modul `planner` erstmals vollständig umgesetzt und bereit zum Testen, noch nicht gemergt und ohne Release.
-> Modul `staffing` hat ein Konzept, aber keinen Code.
+> Stand 2026-12-24: Modul `planner` erstmals vollständig umgesetzt und bereit zum Testen, in `main`, ohne Release.
+> `staffing` liegt seit dem 24.12.2026 in EduKSX-Staffing.
 
 ## Umgesetzt
 
@@ -19,14 +19,13 @@
 
 | Punkt | Wo | Status |
 | --- | --- | --- |
-| PL7 und PL8 bestätigen (umgesetzt nach Empfehlung) | KONZEPT-PLANNER §3 | Offen |
+| PL8 und PL9 bestätigen (umgesetzt nach Empfehlung) | KONZEPT-PLANNER §3 | Offen |
 | Passkey und OIDC | #4 | Offen |
 | Mandantentrennung in der Datenbank | #5 | Offen |
 | Aufbewahrungsfristen | #6 | Offen |
 | Stand des Ablaufs aus `flow` | #7 | Offen |
 | DSFA bzw. Vorabkontrolle | #3 | Offen |
 | Repository-Einstellungen anwenden (von Hand und mit Workflow «Einstellungen anwenden») | UEBERGABE.md | Erledigt |
-| Modul `staffing` | KONZEPT-STAFFING | Offen |
 
 ## Technik
 

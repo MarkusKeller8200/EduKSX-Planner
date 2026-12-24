@@ -4,7 +4,7 @@ namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
 
-/** Eigenes Schema je Modul in PostgreSQL (PL7, vorläufig): «planner» heute, «staffing» später daneben. */
+/** Eigenes Schema des Moduls in PostgreSQL (PL7). */
 final class DatabaseSchema
 {
     public static function ensure(): void
