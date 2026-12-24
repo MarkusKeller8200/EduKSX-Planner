@@ -13,6 +13,7 @@ use EduKSX\Core\Data\Descriptions;
 use EduKSX\Core\Data\Purposes;
 use EduKSX\Core\Database\TableKind;
 use EduKSX\Core\Database\TableKinds;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Verzeichnis aller eigenen Tabellen: Art, Beschreibung und Datenklasse je Spalte sowie Zweck und Löschfrist
@@ -43,6 +44,27 @@ final class PlannerTables
         Descriptions::define($descriptions);
         DataClasses::define($classes);
         Purposes::define(self::purposes());
+    }
+
+    /**
+     * Spalten, die auf ein Konto zeigen (`…_by_id`), je Tabelle.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function userReferences(): array
+    {
+        $references = [];
+        foreach ([...array_keys(self::tables()), 'settings'] as $table) {
+            $references[$table] = array_values(array_intersect(['created_by_id', 'updated_by_id', 'deleted_by_id'], Schema::getColumnListing($table)));
+        }
+
+        return array_filter($references);
+    }
+
+    /** @return list<string> Tabellen mit eigener Historie in data_changes */
+    public static function withHistory(): array
+    {
+        return array_keys(array_filter(self::tables(), fn (array $table): bool => $table[0] !== TableKind::Helper));
     }
 
     /** @return array<string, array{TableKind, array{string, string, string}, array<string, string|array<int, mixed>>}> */
@@ -173,7 +195,7 @@ final class PlannerTables
     }
 
     /**
-     * Fristen sind ein Vorschlag (ZU PRÜFEN, KONZEPT-PLANNER G-04).
+     * Fristen nach DB-Standard B3 und B9 (DB-E15); rechtlich ZU PRÜFEN durch die Fachperson (KONZEPT-PLANNER G-04).
      *
      * @return array<string, array<string, mixed>>
      */
@@ -204,13 +226,13 @@ final class PlannerTables
                 'operations' => ['anlegen', 'abrufen', 'beenden', 'löschen'],
             ],
             'accounts' => [
-                'purpose' => 'Anmeldung mit lokalem Konto und zweitem Faktor',
+                'purpose' => 'Anmeldung mit lokalem Konto und zweitem Faktor oder Passkey',
                 'basis' => $security,
                 'scope' => 'Organisation',
                 'subjects' => 'Mitarbeitende',
                 'recipients' => 'Administration der Schule',
-                'retention' => 'bis zum Austritt der Person',
-                'tables' => ['users'],
+                'retention' => 'bis zur Löschung durch die Administration beim Austritt; danach 30 Tage wiederherstellbar, auf Gesuch sofort gelöscht',
+                'tables' => ['users', 'auth_passkeys'],
                 'operations' => ['erfassen', 'ändern', 'sperren', 'löschen'],
             ],
             'operation' => [
@@ -219,7 +241,7 @@ final class PlannerTables
                 'scope' => 'Organisation und Instanz',
                 'subjects' => 'Mitarbeitende (nur Konto-ID)',
                 'recipients' => 'Administration und Betrieb',
-                'retention' => 'Sicherheitsprotokoll 365 Tage; Ereignisse 30 Tage nach Zustellung, höchstens 90 Tage; Änderungen bis zum Entscheid zu G-04',
+                'retention' => 'Sicherheitsprotokoll 1 Jahr; Ereignisse 30 Tage nach Zustellung, höchstens 90 Tage; Änderungen, solange das Objekt besteht',
                 'tables' => ['data_changes', 'received_events', 'settings', 'security_events', 'security_target_ends', 'security_holds', 'security_hold_entries', 'security_hold_requests', 'service_accounts', 'service_account_tokens', 'service_account_audit', 'outbox_events'],
                 'operations' => ['protokollieren', 'lesen', 'löschen nach Frist'],
             ],

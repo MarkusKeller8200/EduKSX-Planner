@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ServiceAccountController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\EventController;
@@ -36,6 +37,11 @@ Route::get('ical/{token}.ics', [SubscriptionController::class, 'feed'])->where('
 Route::middleware('guest')->group(function (): void {
     Route::get('anmelden', [LoginController::class, 'create'])->name('login');
     Route::post('anmelden', [LoginController::class, 'store'])->name('login.store');
+    // block(): zwei gleichzeitige Anfragen dürfen nicht dieselbe Aufgabe lesen
+    Route::middleware('throttle:passkey')->group(function (): void {
+        Route::post('anmelden/passkey/optionen', [PasskeyController::class, 'loginOptions'])->block()->name('passkey.options');
+        Route::post('anmelden/passkey', [PasskeyController::class, 'login'])->block()->name('passkey.login');
+    });
     Route::get('anmelden/code', [TwoFactorController::class, 'challenge'])->name('login.code');
     Route::post('anmelden/code', [TwoFactorController::class, 'verify'])->name('login.verify');
     Route::post('anmelden/abbrechen', [TwoFactorController::class, 'cancel'])->name('login.cancel');
@@ -47,6 +53,9 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
     Route::post('abmelden', [LoginController::class, 'destroy'])->name('logout');
     Route::get('konto', [AccountController::class, 'show'])->name('account.show');
     Route::put('konto/passwort', [AccountController::class, 'update'])->name('account.password');
+    Route::post('konto/passkeys/optionen', [PasskeyController::class, 'options'])->middleware('throttle:passkey')->block()->name('passkeys.options');
+    Route::post('konto/passkeys', [PasskeyController::class, 'store'])->middleware('throttle:passkey')->block()->name('passkeys.store');
+    Route::delete('konto/passkeys/{passkey}', [PasskeyController::class, 'destroy'])->whereUuid('passkey')->name('passkeys.destroy');
     Route::get('konto/codes', [TwoFactorController::class, 'codes'])->name('account.codes');
 
     Route::middleware('can:calendar.read')->group(function (): void {
@@ -92,6 +101,9 @@ Route::middleware(['auth', 'two-factor'])->group(function (): void {
             Route::post('benutzer', [UserController::class, 'store'])->name('users.store');
             Route::put('benutzer/{user}', [UserController::class, 'update'])->whereUuid('user')->name('users.update');
             Route::post('benutzer/{user}/zuruecksetzen', [UserController::class, 'reset'])->whereUuid('user')->name('users.reset');
+            Route::delete('benutzer/{user}', [UserController::class, 'destroy'])->whereUuid('user')->name('users.destroy');
+            Route::post('benutzer/{user}/wiederherstellen', [UserController::class, 'restore'])->whereUuid('user')->name('users.restore');
+            Route::delete('benutzer/{user}/endgueltig', [UserController::class, 'erase'])->whereUuid('user')->name('users.erase');
         });
         Route::middleware('can:service_accounts.manage')->group(function (): void {
             Route::get('servicekonten', [ServiceAccountController::class, 'index'])->name('service-accounts.index');

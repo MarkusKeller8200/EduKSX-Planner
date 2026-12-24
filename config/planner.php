@@ -28,6 +28,6 @@ return [
     // Der Kalender rechnet immer in dieser Zeitzone (PLN-NF-02).
     'timezone' => 'Europe/Zurich',
 
-    // So lange bleiben gelöschte Termine wiederherstellbar.
+    // So lange bleiben gelöschte Termine und Konten wiederherstellbar (Tage, DB-Standard B3).
     'trash_days' => 30,
 ];

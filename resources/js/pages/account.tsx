@@ -9,15 +9,18 @@ import {
     Input,
 } from '@eduksx/ui';
 import type { FormEvent } from 'react';
+import PasskeyCard, { type Passkey } from '@/components/passkey-card';
 import AppLayout from '@/layouts/app-layout';
 import type { SharedProps } from '@/types/shared';
 
 export default function Account({
     email,
     must_change: mustChange,
+    passkeys,
 }: {
     email: string;
     must_change: boolean;
+    passkeys: Passkey[] | null;
 }) {
     const user = usePage<SharedProps>().props.auth?.user;
     const form = useForm({
@@ -105,6 +108,9 @@ export default function Account({
                     </form>
                 </CardContent>
             </Card>
+            {passkeys && !mustChange ? (
+                <PasskeyCard passkeys={passkeys} />
+            ) : null}
         </AppLayout>
     );
 }

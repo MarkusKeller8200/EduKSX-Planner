@@ -12,6 +12,9 @@
 | Schuljahre | Semester, Trimester, Ferien, freie Tage, Vorschlag, Schultage | Im Test | PLN-F-04 |
 | Ansichten | Übersicht, Zeitleiste, Jahr, Monat, Woche, Tag, Liste, Quartale, Filter | Im Test | PLN-F-05, 06 |
 | Weitergabe | ICS, Abo, API `planner-v1`, Ereignisse, Fristen anderer Module | Im Test | PLN-F-06, 07, 10, 14 |
+| Anmeldung | Passwort mit zweitem Faktor, Passkeys freiwillig | Im Test | G-05 |
+| Löschfristen | Konten löschen und wiederherstellen, Fristen je Tabelle, Löschregister | Im Test | G-04 |
+| Hilfe | nach Rolle gegliedert, mit Bildern hell und dunkel | Im Test | KONZEPT-MODULVORLAGE W5 |
 | Administration | Kataloge, Konten, Servicekonten, Einstellungen | Im Test | PLN-F-13 |
 | Betrieb | Docker-Image, `docker-lokal.ps1`, CI | Im Test | DEPLOY.md |
 
@@ -19,9 +22,9 @@
 
 | Punkt | Wo | Status |
 | --- | --- | --- |
-| Passkey und OIDC | #4 | Offen |
+| Passkey-Pflicht, OIDC und Notfallkonten | #4 | Offen |
 | Mandantentrennung in der Datenbank | #5 | Offen |
-| Aufbewahrungsfristen | #6 | Offen |
+| Löschfristen rechtlich prüfen | #6 | Offen |
 | Stand des Ablaufs aus `flow` | #7 | Offen |
 | DSFA bzw. Vorabkontrolle | #3 | Offen |
 | Repository-Einstellungen anwenden (von Hand und mit Workflow «Einstellungen anwenden») | UEBERGABE.md | Erledigt |
@@ -32,4 +35,4 @@
 - `app/Planner`: Zeitregeln und Vorkommen als reine Funktionen ohne Datenbank. `app/Calendar`: Lesen, Eingaben, Export.
 - `app/Outbox`: Ereignisse nach aussen. `config/eduksx.php`: Rechte. `openapi/planner-v1.json`: Schnittstelle.
 - Die Anwendung rechnet in UTC, Kalendertage immer in Europe/Zurich (`CalendarReader::today()`).
-- Prüfen: `composer ci:check` (79 Tests, braucht PostgreSQL mit der Datenbank `planner_test`).
+- Prüfen: `composer ci:check` (89 Tests, braucht PostgreSQL mit der Datenbank `planner_test`).

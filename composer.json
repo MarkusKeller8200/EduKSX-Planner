@@ -14,11 +14,12 @@
     ],
     "require": {
         "php": "^8.5",
+        "ext-pdo_pgsql": "*",
         "eduksx/core": "^0.12.0-beta.12",
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/framework": "^13.46",
         "laravel/tinker": "^3.0",
-        "ext-pdo_pgsql": "*"
+        "web-auth/webauthn-lib": "^5.3.18"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",

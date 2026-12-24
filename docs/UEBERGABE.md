@@ -20,10 +20,11 @@ danach wird er geschlossen.
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
 | #3 | 0.1.0 – Jahreskalender | Offen (`triage`) | DSFA bzw. Vorabkontrolle klären |
-| #4 | 0.1.0 – Jahreskalender | Offen (`triage`) | Passkey und OIDC |
+| #4 | 0.1.0 – Jahreskalender | In Arbeit | Passkeys umgesetzt; Pflicht, OIDC und Notfallkonten offen |
 | #5 | 0.1.0 – Jahreskalender | Offen (`triage`) | Mandantentrennung in der Datenbank |
-| #6 | 0.1.0 – Jahreskalender | Offen (`triage`) | Aufbewahrungsfristen |
+| #6 | 0.1.0 – Jahreskalender | Im Test | Fristen umgesetzt; rechtliche Prüfung offen |
 | #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
+| #14 | 0.1.0 – Jahreskalender | Im Test | Hilfe mit Bildern, nach Rolle |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -41,6 +42,9 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 - Tests laufen nur mit PostgreSQL, nicht mit SQLite. Vor den Tests `npm run build` ausführen.
 - Core überschreibt Konfiguration nur auf der obersten Ebene: Wer in `config/eduksx.php` einen Schlüssel setzt, setzt ihn ganz.
 - `docs/ROLLEN-RECHTE.md` und `docs/LIZENZEN.md` sind erzeugt, nicht von Hand ändern.
+- Bilder der Hilfe nach sichtbaren Änderungen neu aufnehmen: `scripts/hilfe-bilder.mjs`, nur mit erfundenen Daten. Sie liegen in
+  `public/bilder/hilfe`; ein Ordner `public/hilfe` würde die Seite `/hilfe` verdecken.
+- Passkeys hängen am Host von `APP_URL`: Mit einer neuen Adresse gelten bestehende Passkeys nicht mehr.
 - Neue Seiten gehören in `resources/js/lib/nav.tsx`, sonst schlägt `SitemapTest` fehl.
 
 **Arbeitsregeln** (siehe AGENTS.md)
@@ -54,6 +58,11 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Offenes aus dem Konzept
+
+- Hilfe mit Bildern (#14), Löschfristen und Konten löschen (#6), Passkeys (#4, erster Teil).
+- Offen: siehe Tabellen oben.
 
 ### Sitzung 2026-12-24 – Modul planner
 

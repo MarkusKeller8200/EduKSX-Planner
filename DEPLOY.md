@@ -43,6 +43,8 @@ Start, ergänzt Kataloge und führt den Zeitplan selbst aus. Ein Ablauf für TES
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL 18; Schema `planner` |
 | `EDUKSX_AUTH_LOCAL` | `true` erlaubt lokale Konten; in der Produktion verlangt der Core dafür eine zusätzliche Freigabe |
 | `EDUKSX_ORGANIZATION_ID` | UUID der Schule |
+| `EDUKSX_ERASURE_KEY` | Schlüssel des Löschregisters: einmal mit `php artisan eduksx:loeschregister --schluessel` erzeugen, dann `--einrichten` |
+| `EDUKSX_ERASURE_PATH` | Ablage des Löschregisters, getrennt von den Sicherungen der Datenbank. Nach dem Zurückspielen einer Sicherung `php artisan eduksx:loeschregister --anwenden` ausführen |
 | `PLANNER_EVENTS_TARGET_URL`, `PLANNER_EVENTS_SIGNING_KEYS` | Ziel (nur `https://`) und Schlüssel für Ereignisse; leer = aus |
 | `PLANNER_FLOW_URL` | Adresse von EduKSX-Flow für Links auf Ablaufvorlagen |
 | `PLANNER_ZEITPLAN` | `nein`, wenn der Zeitplan in einem eigenen Container läuft |

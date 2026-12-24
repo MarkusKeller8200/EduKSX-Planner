@@ -83,4 +83,16 @@ final class InfoPagesTest extends TestCase
         $this->get('/test-ip', ['REMOTE_ADDR' => '203.0.113.9', 'X-Forwarded-For' => '198.51.100.1'])->assertContent('203.0.113.9');
         $this->get('/test-ip', ['REMOTE_ADDR' => '172.18.0.2', 'X-Forwarded-For' => '198.51.100.1'])->assertContent('198.51.100.1');
     }
+
+    public function test_help_has_every_picture_in_light_and_dark(): void
+    {
+        $source = (string) file_get_contents(resource_path('js/pages/info/hilfe.tsx'));
+        $this->assertGreaterThan(3, preg_match_all('/name="([a-z]+)"\s+height=\{(\d+)\}/', $source, $matches, PREG_SET_ORDER));
+        foreach ($matches as [, $name, $height]) {
+            foreach ([$name, "{$name}-dunkel"] as $file) {
+                [$width, $actual] = (array) getimagesize(public_path("bilder/hilfe/{$file}.webp"));
+                $this->assertEqualsWithDelta((int) $height / 1000, $actual / $width, 0.01, $file);
+            }
+        }
+    }
 }

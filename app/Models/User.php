@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToOrganization;
+use App\Models\Concerns\HasTrash;
 use App\Models\Concerns\TracksUsers;
 use Database\Factories\UserFactory;
 use EduKSX\Core\Data\RecordsDataChanges;
@@ -28,12 +29,13 @@ use Illuminate\Support\Carbon;
  * @property int|null $two_factor_last_step
  * @property Carbon|null $last_login_on
  * @property Carbon|null $disabled_at
+ * @property Carbon|null $deleted_at
  * @property int $lock_version
  */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use BelongsToOrganization, HasFactory, HasUuids, OptimisticLocking, RecordsDataChanges, TracksUsers;
+    use BelongsToOrganization, HasFactory, HasTrash, HasUuids, OptimisticLocking, RecordsDataChanges, TracksUsers;
 
     public const ROLES = ['reader' => 'Lesen', 'editor' => 'Planen', 'admin' => 'Administration'];
 

@@ -2,6 +2,7 @@ import { Alert } from '@eduksx/ui';
 import { useEffect, useState } from 'react';
 import { rangeText } from '@/lib/dates';
 import type { TimeRule } from '@/types/calendar';
+import { postJson } from '@/lib/http';
 
 type Preview = {
     message: string | null;
@@ -33,16 +34,7 @@ export default function RulePreview({
     useEffect(() => {
         const abort = new AbortController();
         const timer = window.setTimeout(() => {
-            fetch('/termine/vorschau', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'X-XSRF-TOKEN': xsrfToken(),
-                },
-                body,
-                signal: abort.signal,
-            })
+            postJson('/termine/vorschau', body, abort.signal)
                 .then(async (response) => {
                     if (!response.ok) {
                         throw new Error(String(response.status));
@@ -102,10 +94,4 @@ export default function RulePreview({
             ) : null}
         </div>
     );
-}
-
-function xsrfToken(): string {
-    const match = /(?:^|; )XSRF-TOKEN=([^;]*)/.exec(document.cookie);
-
-    return match?.[1] ? decodeURIComponent(match[1]) : '';
 }
