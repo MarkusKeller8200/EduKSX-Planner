@@ -25,7 +25,7 @@
 | Aufbewahrungsfristen | #6 | Offen |
 | Stand des Ablaufs aus `flow` | #7 | Offen |
 | DSFA bzw. Vorabkontrolle | #3 | Offen |
-| Repository-Einstellungen anwenden (Workflow «Einstellungen anwenden») | UEBERGABE.md | Offen |
+| Repository-Einstellungen anwenden (von Hand gesetzt; Workflow «Einstellungen anwenden» wartet auf Freigabe des Tokens) | UEBERGABE.md | In Arbeit |
 | Modul `staffing` | KONZEPT-STAFFING | Offen |
 
 ## Technik
