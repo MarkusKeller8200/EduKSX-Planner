@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AppVersion;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\File;
@@ -35,6 +37,11 @@ class InfoController extends Controller
     public function api(): Response
     {
         return Inertia::render('info/api', ['spec' => self::specification()]);
+    }
+
+    public function version(): JsonResponse
+    {
+        return response()->json(AppVersion::current(), 200, ['Cache-Control' => 'no-store']);
     }
 
     public function openapi(): HttpResponse

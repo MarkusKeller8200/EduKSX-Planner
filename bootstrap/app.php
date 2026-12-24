@@ -11,6 +11,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\IpUtils;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -20,8 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Hinter einem Reverse Proxy (Traefik, Caddy): HTTPS und Client-IP aus den Kopfzeilen des Proxys
-        $middleware->trustProxies(at: '*');
+        // Hinter einem Reverse Proxy (Traefik, Caddy) im privaten Netz: HTTPS und Client-IP aus seinen Kopfzeilen.
+        // Direkte Anfragen aus dem Internet können ihre Adresse so nicht fälschen (Zählung der Anmeldeversuche).
+        $middleware->trustProxies(at: IpUtils::PRIVATE_RANGES);
 
         // Schutz-Kopfzeilen und X-Request-Id für alle Antworten kommen aus eduksx/core.
         $middleware->web(append: [

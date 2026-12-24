@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\InfoController;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Page;
 use Tests\TestCase;
 
@@ -56,5 +58,17 @@ final class InfoPagesTest extends TestCase
             }
         }
         $this->assertGreaterThan(60, $found);
+    }
+
+    public function test_version_for_the_update_hint(): void
+    {
+        $this->get('/version.json')->assertOk()->assertJsonStructure(['version', 'stage', 'build'])->assertCookieMissing((string) config('session.cookie'));
+    }
+
+    public function test_only_a_proxy_in_the_private_network_may_set_the_client_address(): void
+    {
+        Route::get('test-ip', fn (Request $request) => $request->ip());
+        $this->get('/test-ip', ['REMOTE_ADDR' => '203.0.113.9', 'X-Forwarded-For' => '198.51.100.1'])->assertContent('203.0.113.9');
+        $this->get('/test-ip', ['REMOTE_ADDR' => '172.18.0.2', 'X-Forwarded-For' => '198.51.100.1'])->assertContent('198.51.100.1');
     }
 }

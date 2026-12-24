@@ -25,6 +25,8 @@ Route::get('versionen', [InfoController::class, 'versions'])->name('info.version
 Route::get('lizenzen', [InfoController::class, 'licenses'])->name('info.licenses');
 Route::get('api/docs', [InfoController::class, 'api'])->name('info.api');
 Route::get('openapi/planner-v1.json', [InfoController::class, 'openapi'])->name('info.openapi');
+// Hinweis «Neue Version verfügbar» (EduKSX-UI) fragt alle 5 Minuten; darum ohne Sitzung.
+Route::get('version.json', [InfoController::class, 'version'])->withoutMiddleware('web')->name('info.version');
 Route::get('sitemap', [InfoController::class, 'sitemap'])->name('info.sitemap');
 
 // Abruf eines Kalender-Abos durch das Kalenderprogramm
