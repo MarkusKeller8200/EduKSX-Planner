@@ -1,5 +1,5 @@
 # EduKSX-Planner – Produktions-Image (Aufbau wie EduKSX-Registry)
-# Build: Composer + Node bauen Abhängigkeiten und Frontend; Laufzeit: PHP 8.5 + Apache, Datenbank PostgreSQL 18.
+# Build: Composer + Node bauen Abhängigkeiten und Frontend; Laufzeit: PHP 8.6 + Apache, Datenbank PostgreSQL 18.
 # Basis-Images per Digest festgelegt; neue Stände schlägt Dependabot als PR vor (.github/dependabot.yml, «docker»).
 
 # ---------- Werkzeuge für den Build ----------
@@ -7,11 +7,14 @@ FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e21
 FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
 # ---------- Build ----------
-FROM php:8.5-cli@sha256:50449b46baf90d8009a86cfd34d166d89c9a1b04cb44450f9e736dd9bde541bb AS build
+FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip \
     && rm -rf /var/lib/apt/lists/*
+# mbstring liegt dem Image ab PHP 8.6 nicht mehr bei; ohne mb_ereg braucht es keine weiteren Pakete
+RUN docker-php-ext-configure mbstring --disable-mbregex \
+    && docker-php-ext-install mbstring
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
@@ -37,12 +40,14 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-scr
     && rm -rf node_modules
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS app
+FROM php:8.6-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5 AS app
 
+# PostgreSQL und mbstring (ab PHP 8.6 nicht mehr im Image)
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pdo_pgsql
+    && docker-php-ext-configure mbstring --disable-mbregex \
+    && docker-php-ext-install mbstring pdo_pgsql
 
 # «zz-planner.conf» lädt nach security.conf von Debian. Kopfzeilen, die auch eduksx/core setzt, genau einmal: die aus
 # PHP entfernen und für alle Antworten setzen (auch statische Dateien und Fehler). HSTS nur über HTTPS (hinter dem

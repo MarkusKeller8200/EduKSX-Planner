@@ -772,7 +772,7 @@
       "id": "image:php",
       "group": "laufzeit",
       "name": "PHP",
-      "use": "Laufzeit 8.5 mit Apache (Docker-Image php:8.5-apache)",
+      "use": "Laufzeit 8.6 mit Apache (Docker-Image php:8.6-apache)",
       "license": "PHP-3.01",
       "url": "https://www.php.net/license/",
       "vermarkten": {
