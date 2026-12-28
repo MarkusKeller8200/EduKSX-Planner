@@ -45,7 +45,7 @@ wird nur als Prüfwert gespeichert, erscheint nicht im Zugriffsprotokoll und lä
 - Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
 - Umgang mit Daten ausgetretener Personen und mit Testdaten.
 
-**Stand der Umsetzung** nach EduKSX-Architektur, KONZEPT-DB-GUIDELINE B3 und B9 (DB-E15); rechtlich noch zu prüfen (#6). Täglich
+**Stand der Umsetzung** nach EduKSX-Architektur, KONZEPT-DB-GUIDELINE B3 und B9 (DB-E15); rechtlich noch zu prüfen (#20). Täglich
 durch `planner:aufraeumen`, das Sicherheitsprotokoll durch `eduksx:sicherheitsprotokoll --prune`:
 
 | Daten | Tabelle | Frist | Status |

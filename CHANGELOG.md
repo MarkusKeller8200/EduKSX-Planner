@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.1.0] – 2026-12-28
+
 ### Neu
 
 - Jahreskalender mit Zeitregeln: Datum, Zeitraum, Kalenderwoche, Quartal, Schuljahr, Ferien, Semester, Trimester und
