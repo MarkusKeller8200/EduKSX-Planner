@@ -6,6 +6,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- Einheitlicher Start im lokalen Docker mit `docker/lokal.sh`, für alle Module gleich. `docker-lokal.ps1` ruft ihn auf; Konten,
+  Termine und Sicherungen bleiben erhalten (#26).
+
+### Geändert
+
+- Titel erscheinen in den Stilen Campus und Bühne in der Schrift Space Grotesk, vom eigenen Server (#24).
+- Dependabot schlägt neue Stände auch für PHP-Pakete, npm und Docker vor (#25).
+
 ## [0.1.0] – 2026-12-28
 
 ### Neu

@@ -16,3 +16,5 @@ docs/*
 !docs/third-party.json
 tests
 *.ps1
+docker/lokal.sh
+docker/compose.lokal.yaml

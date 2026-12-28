@@ -15,6 +15,7 @@
   (%LOCALAPPDATA%\eduksx-planner-docker); der Arbeitsordner bleibt unberührt, nicht gepushte Änderungen sind darum nicht
   dabei. Termine und Konten bleiben in den Volumes «eduksx-planner-db» und «eduksx-planner-daten»; vor jedem Update
   entsteht eine Sicherung im Datenbank-Volume. Nur auf diesem Rechner erreichbar (127.0.0.1), nie für PROD oder TEST.
+  Bauen, sichern und starten übernimmt docker/lokal.sh aus dem geholten Stand (#26), in der Git Bash (kommt mit Git für Windows).
 #>
 [CmdletBinding(DefaultParameterSetName = 'Main')]
 param(
@@ -29,11 +30,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $Name = 'eduksx-planner'
 $NameDb = 'eduksx-planner-db'
-$Netz = 'eduksx-planner'
-$Abbild = 'eduksx-planner:lokal'
-$AbbildDb = 'postgres:18'
-$VolumeDaten = 'eduksx-planner-daten'
-$VolumeDb = 'eduksx-planner-db'
 $Repository = 'MarkusKeller8200/EduKSX-Planner'
 $Quelle = "https://github.com/$Repository.git"
 $DateiPasswort = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'EduKSX-Planner-Einmalpasswort.txt'
@@ -43,17 +39,6 @@ function Schritt($Text) { Write-Host "`n» $Text" -ForegroundColor Cyan }
 function Ausfuehren([string]$Befehl, [string[]]$Argumente) {
     & $Befehl @Argumente
     if ($LASTEXITCODE -ne 0) { throw "Fehlgeschlagen: $Befehl $($Argumente -join ' ')" }
-}
-function Container([string]$Gesucht) { return [bool](& docker ps --all --quiet --filter "name=^/$Gesucht$") }
-function Warten([string]$Gesucht, [int]$Sekunden) {
-    for ($i = 0; $i -lt $Sekunden; $i++) {
-        $zustand = "$(& docker inspect --format '{{.State.Health.Status}}' $Gesucht)".Trim()
-        if ($zustand -eq 'healthy') { return }
-        if ($zustand -eq 'unhealthy') { break }
-        Start-Sleep -Seconds 1
-    }
-    & docker logs --tail 40 $Gesucht
-    throw "Der Container «$Gesucht» wird nicht bereit. Protokoll oben."
 }
 
 Schritt 'Git und Docker prüfen'
@@ -95,56 +80,21 @@ if (-not (Test-Path (Join-Path $Kopie 'Dockerfile'))) {
 }
 if ($kopf) { $commit = $kopf } else { $commit = "$(& git -C $Kopie rev-parse HEAD)".Trim() }
 
-# Zuerst bauen: schlägt der Bau fehl, läuft der bisherige Container weiter.
-Schritt "Abbild bauen (Commit $($commit.Substring(0, 7)); beim ersten Mal einige Minuten)"
-Ausfuehren 'docker' @('build', '--build-arg', "PLANNER_BUILD=$commit", '--label', 'ch.eduksx.abbild=planner', '--tag', $Abbild, $Kopie)
+if (-not (Test-Path (Join-Path $Kopie 'docker/lokal.sh'))) { throw 'In diesem Stand fehlt docker/lokal.sh. Bitte zuerst main in den Branch übernehmen.' }
 
-Schritt 'Datenbank bereitstellen'
-if (-not (& docker network ls --quiet --filter "name=^$Netz$")) { Ausfuehren 'docker' @('network', 'create', $Netz) }
-# Das Passwort entsteht bei jedem Aufruf neu und steht in keiner Datei; die Datenbank ist nur im Docker-Netz erreichbar.
-$bytes = New-Object byte[] 24
-$zufall = [Security.Cryptography.RandomNumberGenerator]::Create()
-$zufall.GetBytes($bytes)
-$zufall.Dispose()
-$passwort = -join ($bytes | ForEach-Object { $_.ToString('x2') })
+# Git Bash über den Ordner von Git suchen: «bash» allein wäre unter Windows oft WSL
+$bash = [IO.Path]::GetFullPath((Join-Path "$(& git --exec-path)".Trim() '../../../bin/bash.exe'))
+if (-not (Test-Path $bash)) { throw 'Git Bash fehlt. Bitte Git für Windows installieren: https://git-scm.com/download/win' }
+
+Schritt "Bauen, sichern und starten (Commit $($commit.Substring(0, 7)); beim ersten Mal einige Minuten)"
+$werte = @{ PLANNER_PORT = "$Port"; LOKAL_BUILD = $commit }
 try {
-    if (Container $NameDb) {
-        Ausfuehren 'docker' @('start', $NameDb)
-    }
-    else {
-        $env:POSTGRES_PASSWORD = $passwort
-        Ausfuehren 'docker' @('run', '--detach', '--name', $NameDb, '--restart', 'unless-stopped', '--network', $Netz,
-            '--volume', "${VolumeDb}:/var/lib/postgresql", '--env', 'POSTGRES_USER=planner', '--env', 'POSTGRES_DB=planner', '--env', 'POSTGRES_PASSWORD',
-            '--health-cmd', 'pg_isready -h 127.0.0.1 -U planner -d planner', '--health-interval', '2s', '--health-retries', '60', $AbbildDb)
-    }
-    Warten $NameDb 120
-    "alter role planner password '$passwort';" | & docker exec --interactive $NameDb psql --quiet --username planner --dbname planner --set ON_ERROR_STOP=1
-    if ($LASTEXITCODE -ne 0) { throw 'Das Passwort der Datenbank liess sich nicht setzen.' }
-
-    if (Container $Name) {
-        Schritt 'Sicherung vor dem Update'
-        $datei = "planner-$(Get-Date -Format 'yyyyMMdd-HHmmss').dump"
-        Ausfuehren 'docker' @('exec', $NameDb, 'sh', '-c', "mkdir -p /var/lib/postgresql/sicherung && cd /var/lib/postgresql/sicherung && pg_dump -U planner -Fc -f $datei planner && ls -1t | tail -n +6 | xargs -r rm -f")
-        Write-Host "Gesichert: $datei (im Volume «$VolumeDb», die letzten fünf bleiben)"
-        Ausfuehren 'docker' @('rm', '--force', $Name)
-    }
-
-    Schritt "Container «$Name» starten"
-    $env:DB_PASSWORD = $passwort
-    & docker run --detach --name $Name --restart unless-stopped --init --network $Netz `
-        --security-opt no-new-privileges:true `
-        --publish "127.0.0.1:${Port}:80" --volume "${VolumeDaten}:/var/www/html/storage" `
-        --env APP_ENV=dev --env APP_STUFE=dev --env EDUKSX_AUTH_LOCAL=true --env "APP_URL=http://localhost:$Port" --env SESSION_SECURE_COOKIE=false `
-        --env "DB_HOST=$NameDb" --env DB_DATABASE=planner --env DB_USERNAME=planner --env DB_PASSWORD $Abbild
-    if ($LASTEXITCODE -ne 0) {
-        if (Container $Name) { & docker rm --force $Name | Out-Null }
-        throw "Der Container startet nicht. Ist Port $Port belegt? Dann zum Beispiel -Port 4201 verwenden."
-    }
+    foreach ($w in $werte.GetEnumerator()) { [Environment]::SetEnvironmentVariable($w.Key, $w.Value, 'Process') }
+    Ausfuehren $bash @("$Kopie/docker/lokal.sh".Replace('\', '/'), '--ohne-pull')
 }
 finally {
-    Remove-Item Env:POSTGRES_PASSWORD, Env:DB_PASSWORD -ErrorAction SilentlyContinue
+    foreach ($w in $werte.Keys) { [Environment]::SetEnvironmentVariable($w, $null, 'Process') }
 }
-Warten $Name 180
 
 Schritt 'Erstes Konto'
 $ausgabe = & docker exec --user www-data $Name php artisan planner:konto-anlegen $Konto Administration --falls-keines
@@ -160,9 +110,6 @@ elseif (Test-Path $DateiPasswort) {
     if ($LASTEXITCODE -eq 0 -and $offen -eq '0') { Remove-Item $DateiPasswort }
 }
 if ($Demo) { Ausfuehren 'docker' @('exec', '--user', 'www-data', $Name, 'php', 'artisan', 'planner:demo') }
-
-# Abbilder früherer Stände wegräumen (nur solche dieses Skripts)
-& docker image prune --force --filter 'label=ch.eduksx.abbild=planner' | Out-Null
 
 if ($AufGitHubMergen) {
     Schritt "Pull Request $PullRequest auf GitHub mergen"

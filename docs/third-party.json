@@ -264,9 +264,9 @@
         "repo": "MarkusKeller8200/EduKSX-UI"
       },
       "checked": {
-        "version": "v0.13.0",
+        "version": "v0.18.0",
         "license": "MIT",
-        "date": "2026-12-24"
+        "date": "2026-12-28"
       },
       "repo": "MarkusKeller8200/EduKSX-UI",
       "vermarkten": {
@@ -456,6 +456,26 @@
         "version": "5.3.1",
         "license": "OFL-1.1",
         "date": "2026-12-24"
+      },
+      "vermarkten": {
+        "stufe": "frei"
+      }
+    },
+    {
+      "id": "npm:@fontsource-variable/space-grotesk",
+      "group": "laufzeit",
+      "name": "Space Grotesk",
+      "use": "Titelschrift der Stile Campus und Bühne, vom eigenen Server",
+      "license": "OFL-1.1",
+      "url": "https://github.com/floriankarsten/space-grotesk",
+      "check": {
+        "type": "npm",
+        "package": "@fontsource-variable/space-grotesk"
+      },
+      "checked": {
+        "version": "5.3.1",
+        "license": "OFL-1.1",
+        "date": "2026-12-28"
       },
       "vermarkten": {
         "stufe": "frei"

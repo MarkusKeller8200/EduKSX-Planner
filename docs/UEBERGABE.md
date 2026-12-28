@@ -11,7 +11,7 @@ danach wird er geschlossen.
 
 **Stand Code und CI**
 
-- Das Modul liegt in `main`. Lokal läuft es als Container `eduksx-planner` (`docker-lokal.ps1`, DEPLOY.md).
+- Das Modul liegt in `main`. Lokal läuft es als Container `eduksx-planner` (`docker-lokal.ps1` bzw. `docker/lokal.sh`, DEPLOY.md).
 - Version 0.1.0 ist das erste Release. Das nächste (0.2.0) nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check`; lokal testen mit `docker-lokal.ps1` (DEPLOY.md).
 
@@ -26,9 +26,9 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
-| #24 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Titelschrift Space Grotesk |
-| #25 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Dependabot auch für Composer, npm und Docker |
-| #26 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Einheitlicher Einstieg `docker/lokal.sh` |
+| #24 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Titelschrift Space Grotesk |
+| #25 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Dependabot auch für Composer, npm und Docker |
+| #26 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Einheitlicher Einstieg `docker/lokal.sh` |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
 
@@ -75,9 +75,9 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 | Punkt | Status |
 | --- | --- |
 | Blueprint 0.17.0 und `@eduksx/ui` 0.18.0 samt «Übernahme nötig» seit 0.14.0 | Im Test |
-| Titelschrift Space Grotesk für die Stile Campus und Bühne: neues Paket, noch nicht freigegeben; bis dahin erscheint Inter (#24) | Offen |
-| `.github/dependabot.yml` kennt nur GitHub Actions, die Konfiguration nennt auch Composer, npm und Docker (#25) | Offen |
-| `docker/lokal.sh` (Blueprint, `[lokal]`): bisher nur `docker-lokal.ps1` (#26) | Offen |
+| Titelschrift Space Grotesk für die Stile Campus und Bühne: Paket am 28.12.2026 freigegeben (#24) | Im Test |
+| `.github/dependabot.yml` kennt nur GitHub Actions, die Konfiguration nennt auch Composer, npm und Docker (#25) | Im Test |
+| `docker/lokal.sh` (Blueprint, `[lokal]`): `docker-lokal.ps1` ruft ihn auf (#26) | Im Test |
 | Seite «Einstellungen» blieb leer (#22), beim Prüfen gefunden, nicht vom Update verursacht | Erledigt |
 
 ### Sitzung 2026-12-24 – Offenes aus dem Konzept
@@ -95,6 +95,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- Entscheid 2026-12-28: #24 (neues Paket Space Grotesk), #25 und #26 für 0.2.0 freigegeben.
 - Entscheid 2026-12-28: Erste Version 0.1.0; offene Issues kommen in 0.2.0.
 - Entscheid 2026-12-24: PL8 Checkliste am Termin, PL9 Daten nicht zur Weiternutzung freigegeben.
 - Entscheid 2026-12-24: `staffing` liegt im eigenen Repository EduKSX-Staffing (PL3), hier bleibt nur `planner` (PL7).
