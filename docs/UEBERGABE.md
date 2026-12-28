@@ -52,6 +52,9 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 - Bilder der Hilfe nach sichtbaren Änderungen neu aufnehmen: `scripts/hilfe-bilder.mjs`, nur mit erfundenen Daten. Sie liegen in
   `public/bilder/hilfe`; ein Ordner `public/hilfe` würde die Seite `/hilfe` verdecken.
 - Passkeys hängen am Host von `APP_URL`: Mit einer neuen Adresse gelten bestehende Passkeys nicht mehr.
+- Dependabot schreibt `composer.lock` mit einem älteren Composer; der im Image meldet danach «lock file is not up to date». Harmlos,
+  beheben mit `composer update --lock` (Composer ab 2.11, ändert keine Pakete).
+- Vite+: `vite-plus` und das Kernpaket (`vite` in `dependencies` und `overrides`) immer zusammen anheben, Dependabot hebt nur das erste an.
 - Neue Seiten gehören in `resources/js/lib/nav.tsx`, sonst schlägt `SitemapTest` fehl.
 
 **Arbeitsregeln** (siehe AGENTS.md)
