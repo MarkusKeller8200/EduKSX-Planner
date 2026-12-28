@@ -25,6 +25,7 @@ danach wird er geschlossen.
 | #6 | 0.1.0 – Jahreskalender | Im Test | Fristen umgesetzt; rechtliche Prüfung offen |
 | #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #14 | 0.1.0 – Jahreskalender | Im Test | Hilfe mit Bildern, nach Rolle |
+| #22 | 0.1.0 – Jahreskalender | Im Test | Seite «Einstellungen» blieb leer, behoben |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -58,6 +59,16 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und UI 0.18.0
+
+| Punkt | Status |
+| --- | --- |
+| Blueprint 0.17.0 und `@eduksx/ui` 0.18.0 samt «Übernahme nötig» seit 0.14.0 | Im Test |
+| Titelschrift Space Grotesk für die Stile Campus und Bühne: neues Paket, noch nicht freigegeben; bis dahin erscheint Inter | Offen |
+| `.github/dependabot.yml` kennt nur GitHub Actions, die Konfiguration nennt auch Composer, npm und Docker | Offen |
+| `docker/lokal.sh` (Blueprint, `[lokal]`): bisher nur `docker-lokal.ps1` | Offen |
+| Seite «Einstellungen» blieb leer (#22), beim Prüfen gefunden, nicht vom Update verursacht | Im Test |
 
 ### Sitzung 2026-12-24 – Offenes aus dem Konzept
 

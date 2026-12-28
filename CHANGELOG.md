@@ -23,3 +23,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Konten lassen sich löschen und 30 Tage lang wiederherstellen; auf Gesuch der Person sofort endgültig. Verlauf und Protokolle haben
   jetzt Fristen (#6).
 - Hilfe nach Rolle gegliedert, mit Bildern in Hell und Dunkel (#14).
+
+### Geändert
+
+- Oberfläche auf `@eduksx/ui` 0.18.0: Unter «Erscheinungsbild» lassen sich neu die Stile Campus, Bühne und Clay wählen.
+  Mehrtägige Termine laufen im Monat als Balken. Die eingeklappte Seitenleiste zeigt je Hauptmenü ein Symbol mit Kurzwort.
+- Beim Bearbeiten von Terminen und Schuljahren ist «Speichern» erst nach einer Änderung aktiv.
+- Fusszeile in der gemeinsamen Reihenfolge aller Module; Bilder der Hilfe neu aufgenommen.
+- GitHub-Blueprint 0.17.0.
+
+### Behoben
+
+- Die Seite «Einstellungen» zeigt wieder alle Einstellungen statt einer leeren Seite (#22).

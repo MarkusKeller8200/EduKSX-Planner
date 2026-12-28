@@ -109,7 +109,7 @@ export default function AdminCatalogs({
                                     'inline-block border-b-2 px-3 py-2 text-sm',
                                     FOCUS_RING,
                                     key === catalog
-                                        ? 'border-primary font-medium'
+                                        ? 'border-primary-mark font-medium'
                                         : 'border-transparent text-muted-foreground hover:text-foreground',
                                 )}
                             >

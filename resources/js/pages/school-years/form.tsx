@@ -372,7 +372,8 @@ export default function SchoolYearForm({
 
                 <FormActions
                     sticky
-                    dirty={form.isDirty}
+                    // neu: Speichern bleibt möglich, die Vorgaben können schon stimmen
+                    dirty={year ? form.isDirty : undefined}
                     saving={form.processing}
                     onCancel={() =>
                         router.visit(
