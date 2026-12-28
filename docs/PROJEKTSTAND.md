@@ -17,7 +17,7 @@
 | Löschfristen | Konten löschen und wiederherstellen, Fristen je Tabelle, Löschregister | Erledigt | G-04 |
 | Hilfe | nach Rolle gegliedert, mit Bildern hell und dunkel | Erledigt | KONZEPT-MODULVORLAGE W5 |
 | Administration | Kataloge, Konten, Servicekonten, Einstellungen | Im Test | PLN-F-13 |
-| Betrieb | Docker-Image, `docker-lokal.ps1`, CI | Im Test | DEPLOY.md |
+| Betrieb | Docker-Image, `docker/lokal.sh` und `docker-lokal.ps1` (lokal unter Windows getestet), CI; Server noch offen | Im Test | DEPLOY.md |
 
 ## Offen
 

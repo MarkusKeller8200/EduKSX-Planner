@@ -26,11 +26,11 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
-| #24 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Titelschrift Space Grotesk |
-| #25 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Dependabot auch für Composer, npm und Docker |
-| #26 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Einheitlicher Einstieg `docker/lokal.sh` |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
+
+Für 0.2.0 bereits geschlossen: #24 (Titelschrift Space Grotesk), #25 (Dependabot für alle Pakete) und #26 (`docker/lokal.sh`), alle
+getestet am 28.12.2026, #26 unter Windows mit erhaltenen Daten.
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -74,10 +74,10 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 | Punkt | Status |
 | --- | --- |
-| Blueprint 0.17.0 und `@eduksx/ui` 0.18.0 samt «Übernahme nötig» seit 0.14.0 | Im Test |
-| Titelschrift Space Grotesk für die Stile Campus und Bühne: Paket am 28.12.2026 freigegeben (#24) | Im Test |
-| `.github/dependabot.yml` kennt nur GitHub Actions, die Konfiguration nennt auch Composer, npm und Docker (#25) | Im Test |
-| `docker/lokal.sh` (Blueprint, `[lokal]`): `docker-lokal.ps1` ruft ihn auf (#26) | Im Test |
+| Blueprint 0.17.0 und `@eduksx/ui` 0.18.0 samt «Übernahme nötig» seit 0.14.0 | Erledigt |
+| Titelschrift Space Grotesk für die Stile Campus und Bühne: Paket am 28.12.2026 freigegeben (#24) | Erledigt |
+| `.github/dependabot.yml` deckt neu auch Composer, npm und Docker ab (#25) | Erledigt |
+| `docker/lokal.sh` (Blueprint, `[lokal]`): `docker-lokal.ps1` ruft das Skript auf (#26) | Erledigt |
 | Seite «Einstellungen» blieb leer (#22), beim Prüfen gefunden, nicht vom Update verursacht | Erledigt |
 
 ### Sitzung 2026-12-24 – Offenes aus dem Konzept
