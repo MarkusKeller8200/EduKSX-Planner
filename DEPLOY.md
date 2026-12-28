@@ -15,6 +15,18 @@ Abbild und ersetzt den Container. Schlägt der Bau fehl, läuft der bisherige Co
 
 Blockiert Windows das Skript: `powershell -ExecutionPolicy Bypass -File .\docker-lokal.ps1`.
 
+**Ohne Windows oder mit eigenen Änderungen:** `docker/lokal.sh` baut den ausgecheckten Stand und ersetzt danach den Container; unter
+Windows in der Git Bash. `docker-lokal.ps1` ruft dieses Skript auf. Es holt nichts von GitHub.
+
+| Aufruf | Wirkung |
+| --- | --- |
+| `bash docker/lokal.sh --ohne-pull` | bauen, sichern, Container ersetzen |
+| `bash docker/lokal.sh --nur-bauen` | nur das Image bauen |
+| `PLANNER_PORT=4201 bash docker/lokal.sh` | anderer Port |
+
+Das erste Konto legt nur `docker-lokal.ps1` an, sonst: `docker exec --user www-data eduksx-planner php artisan planner:konto-anlegen
+admin@schule.example Administration`. Container aus der Zeit vor `docker/lokal.sh` löst das Skript beim ersten Aufruf ab, die Daten bleiben.
+
 **Einmalpasswort:** Beim ersten Start steht es in `%LOCALAPPDATA%\EduKSX-Planner-Einmalpasswort.txt`. Ist es in der Anwendung ersetzt,
 löscht der nächste Aufruf des Skripts die Datei.
 

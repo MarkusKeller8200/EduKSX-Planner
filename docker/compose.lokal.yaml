@@ -1,0 +1,70 @@
+# EduKSX-Planner auf dem eigenen Rechner in Docker (#26): «eduksx-planner» (http://localhost:4200) und «eduksx-planner-db».
+# Gestartet mit docker/lokal.sh bzw. unter Windows mit docker-lokal.ps1, nur mit erfundenen Daten; nie für TEST oder PROD.
+# Port und Passwort der Datenbank setzt docker/lokal.sh. Das Passwort entsteht bei jedem Aufruf neu und steht in keiner Datei.
+name: eduksx-planner
+
+services:
+    app:
+        container_name: eduksx-planner
+        image: eduksx-planner:lokal
+        build:
+            context: ..
+            args:
+                PLANNER_BUILD: ${LOKAL_BUILD:-}
+            labels:
+                ch.eduksx.abbild: planner
+        restart: unless-stopped
+        init: true
+        security_opt:
+            - no-new-privileges:true
+        ports:
+            - '127.0.0.1:${PLANNER_PORT:-4200}:80'
+        environment:
+            APP_ENV: dev
+            APP_STUFE: dev
+            APP_URL: http://localhost:${PLANNER_PORT:-4200}
+            EDUKSX_AUTH_LOCAL: 'true'
+            SESSION_SECURE_COOKIE: 'false'
+            DB_HOST: db
+            DB_DATABASE: planner
+            DB_USERNAME: planner
+            DB_PASSWORD: ${PLANNER_DB_PASSWORT:-}
+        volumes:
+            - daten:/var/www/html/storage
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        container_name: eduksx-planner-db
+        image: postgres:18
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: planner
+            POSTGRES_DB: planner
+            POSTGRES_PASSWORD: ${PLANNER_DB_PASSWORT:-}
+        volumes:
+            - db:/var/lib/postgresql
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'pg_isready',
+                    '-h',
+                    '127.0.0.1',
+                    '-U',
+                    'planner',
+                    '-d',
+                    'planner',
+                ]
+            interval: 2s
+            retries: 60
+
+# «external», damit Compose die Daten nie entfernt; docker/lokal.sh legt die Volumes an. Auch in [lokal] volumes eingetragen.
+volumes:
+    daten:
+        external: true
+        name: eduksx-planner-daten
+    db:
+        external: true
+        name: eduksx-planner-db

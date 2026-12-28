@@ -561,10 +561,10 @@ oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
 # "auto": «Konformität prüfen» weist auf den fehlenden Einstieg hin, sobald es ein Dockerfile oder eine Compose-Datei
 # gibt; true: apply.py legt docker/lokal.sh an, wenn es fehlt, und das Label «dev-pc»; false: kein lokaler Container
 # (z. B. Bibliothek).
-aktiv = "auto"
-projekt = ""                      # Compose-Projektname, gleich wie «name:» in der Compose-Datei; leer = Name des Repositorys
-compose = ["compose.yaml"]        # z. B. ["docker/compose.yaml", "docker/compose.lokal.yaml"]
+aktiv = true
+projekt = "eduksx-planner"                      # Compose-Projektname, gleich wie «name:» in der Compose-Datei; leer = Name des Repositorys
+compose = ["docker/compose.lokal.yaml"]        # z. B. ["docker/compose.yaml", "docker/compose.lokal.yaml"]
 dienst = "app"                    # Dienst, dessen Adresse am Schluss genannt wird
 port = 80                         # Port dieses Dienstes im Container
 dateien = []                      # nicht versionierte Dateien, die der Start braucht, z. B. ["docker/.env"]
-volumes = []                      # Volumes mit Daten, die nicht über Compose entstehen (docker run); sonst leer
+volumes = ["eduksx-planner-db", "eduksx-planner-daten"] # Volumes mit Daten, die nicht über Compose entstehen (docker run); sonst leer
