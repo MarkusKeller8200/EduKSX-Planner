@@ -4,7 +4,6 @@ import {
     BrandWordmark,
     Breadcrumbs,
     cn,
-    EduksxIcon,
     PageHeader,
     SidebarLayout,
     SideNav,
@@ -95,7 +94,7 @@ export default function AppLayout({
                                     suffix="Planner"
                                 />
                             }
-                            mark={<EduksxIcon name="planner" size={28} />}
+                            module="planner"
                             organization={school || undefined}
                             homeHref="/"
                         />

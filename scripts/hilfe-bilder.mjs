@@ -59,7 +59,7 @@ async function webp(page, png) {
 mkdirSync('public/bilder/hilfe', { recursive: true });
 const browser = await chromium.launch();
 const context = await browser.newContext({
-    viewport: { width: WIDTH + 256, height: 800 },
+    viewport: { width: WIDTH + 256, height: 900 },
     deviceScaleFactor: 1.5,
     locale: 'de-CH',
     timezoneId: 'Europe/Zurich',
