@@ -1,6 +1,7 @@
 # EduKSX-Planner – Projektstand
 
 > Stand 2026-12-24: Modul `planner` erstmals vollständig umgesetzt und bereit zum Testen, in `main`, ohne Release.
+> Seit 2026-12-28 mit Blueprint 0.17.0 und `@eduksx/ui` 0.18.0.
 > `staffing` liegt seit dem 24.12.2026 in EduKSX-Staffing.
 
 ## Umgesetzt

@@ -123,7 +123,7 @@ export default function YearTimeline({
                     ))}
                     {showsToday ? (
                         <div
-                            className="absolute inset-y-0 z-10 border-l-2 border-primary"
+                            className="absolute inset-y-0 z-10 border-l-2 border-primary-mark"
                             style={{ left: x(today) }}
                         />
                     ) : null}

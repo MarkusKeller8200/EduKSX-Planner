@@ -634,7 +634,8 @@ export default function EventForm({
 
                 <FormActions
                     sticky
-                    dirty={form.isDirty}
+                    // neu: Speichern bleibt möglich, die Vorgaben können schon stimmen
+                    dirty={event ? form.isDirty : undefined}
                     saving={form.processing}
                     onCancel={() =>
                         router.visit(

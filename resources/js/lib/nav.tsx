@@ -26,6 +26,7 @@ export function plannerNav(can: Can): NavGroup[] {
         {
             id: 'jahresplanung',
             label: 'Jahresplanung',
+            short: 'Planung',
             icon: <CalendarDays aria-hidden />,
             color: 'var(--chart-1)',
             items: [
@@ -64,6 +65,7 @@ export function plannerNav(can: Can): NavGroup[] {
         {
             id: 'administration',
             label: 'Administration',
+            short: 'Admin',
             icon: <Settings aria-hidden />,
             color: 'var(--muted-foreground)',
             items: [
