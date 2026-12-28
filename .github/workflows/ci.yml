@@ -1,7 +1,8 @@
 name: ci
 
-# Prüfungen wie EduKSX-Registry: PHP 8.5, Node 26 und PostgreSQL 18 (KONZEPT-STACK ST2, ST6). Ersetzt den Workflow
-# «pruefungen» des Blueprints, weil die Runner kein PHP 8.5 mitbringen ([ci] aktiv = false in .github/blueprint.toml).
+# Prüfungen wie EduKSX-Registry: Node 26 und PostgreSQL 18 (KONZEPT-STACK ST2, ST6), aber PHP 8.6 statt 8.5
+# (Abweichung, Entscheid 2026-12-28). Ersetzt den Workflow «pruefungen» des Blueprints, weil die
+# Runner kein PHP 8.6 mitbringen ([ci] aktiv = false in .github/blueprint.toml).
 # Der Workflow läuft immer (kein paths-ignore): «ci» ist Pflichtprüfung des Rulesets, und ein ausbleibender Lauf würde
 # den Merge blockieren. Bei reinen Doku-Änderungen überspringt «aenderungen» die Prüfungen; übersprungene Jobs gelten
 # als bestanden. Entwürfe prüfen ohne Docker-Image; «Bereit zur Prüfung» und main prüfen alles.
@@ -66,10 +67,10 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # Tags für Version und Release-Prüfung
 
-      - name: PHP 8.5
+      - name: PHP 8.6
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: pdo_pgsql
           tools: composer:v2
           coverage: none

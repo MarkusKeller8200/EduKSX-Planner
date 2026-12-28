@@ -26,6 +26,7 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
+| #34 | 0.2.0 – Anmeldung und Datenschutz | Im Test | PHP 8.6 für Bauen, Betrieb und Prüfungen |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
 
@@ -95,6 +96,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- Entscheid 2026-12-28: PHP 8.6 statt 8.5 (#34), Abweichung von KONZEPT-STACK. `mbstring` baut das `Dockerfile` selbst, weil es dem
+  Image ab PHP 8.6 fehlt.
 - Entscheid 2026-12-28: #24 (neues Paket Space Grotesk), #25 und #26 für 0.2.0 freigegeben.
 - Entscheid 2026-12-28: Erste Version 0.1.0; offene Issues kommen in 0.2.0.
 - Entscheid 2026-12-24: PL8 Checkliste am Termin, PL9 Daten nicht zur Weiternutzung freigegeben.

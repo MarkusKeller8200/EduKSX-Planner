@@ -31,7 +31,7 @@ ersten Mal das Startpasswort. Es steht auch in einer Datei, bis es geändert ist
 
 ## Entwickeln
 
-PHP 8.5, Node 26 und PostgreSQL 18. Zugang zur Datenbank in `.env`, für Tests eine zweite Datenbank `planner_test`.
+PHP 8.6, Node 26 und PostgreSQL 18. Zugang zur Datenbank in `.env`, für Tests eine zweite Datenbank `planner_test`.
 
 ```bash
 composer setup              # Abhängigkeiten, .env, Migration, Oberfläche
