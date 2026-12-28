@@ -75,6 +75,8 @@ final class AdministrationTest extends TestCase
     public function test_settings(): void
     {
         $this->signIn();
+        // als Liste, nicht als Objekt: sonst bleibt die Seite leer (#22)
+        $this->get('/admin/einstellungen')->assertInertia(fn (Page $page) => $page->component('admin/settings')->where('settings', fn ($settings): bool => array_is_list(collect($settings)->all()) && count($settings) === count(PlannerSettings::EDITABLE)));
         $this->put('/admin/einstellungen', ['values' => [PlannerSettings::SCHOOL_NAME => 'Schule Beispiel', PlannerSettings::UPCOMING_DAYS => 10, 'fremd' => 1]])->assertSessionHasNoErrors();
         $this->assertSame(10, app(Settings::class)->int(PlannerSettings::UPCOMING_DAYS));
         $this->get('/')->assertInertia(fn (Page $page) => $page->where('school', 'Schule Beispiel')->where('days', 10));

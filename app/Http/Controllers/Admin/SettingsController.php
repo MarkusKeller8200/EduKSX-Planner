@@ -26,7 +26,7 @@ class SettingsController extends Controller
                     'key' => $key, 'type' => $definition->type, 'label' => $definition->label, 'hint' => $definition->hint, 'group' => $definition->group,
                     'min' => $definition->min, 'max' => $definition->max, 'unit' => $definition->unit, 'value' => $this->settings->get($key), 'locked' => $this->settings->locked($key) !== null,
                 ];
-            }, PlannerSettings::EDITABLE),
+            }, array_values(PlannerSettings::EDITABLE)),
         ]);
     }
 

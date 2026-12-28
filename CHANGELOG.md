@@ -31,3 +31,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Beim Bearbeiten von Terminen und Schuljahren ist «Speichern» erst nach einer Änderung aktiv.
 - Fusszeile in der gemeinsamen Reihenfolge aller Module; Bilder der Hilfe neu aufgenommen.
 - GitHub-Blueprint 0.17.0.
+
+### Behoben
+
+- Die Seite «Einstellungen» zeigt wieder alle Einstellungen statt einer leeren Seite (#22).

@@ -25,7 +25,7 @@ danach wird er geschlossen.
 | #6 | 0.1.0 – Jahreskalender | Im Test | Fristen umgesetzt; rechtliche Prüfung offen |
 | #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #14 | 0.1.0 – Jahreskalender | Im Test | Hilfe mit Bildern, nach Rolle |
-| #22 | Fehler | Offen (`triage`) | Seite «Einstellungen» bleibt leer |
+| #22 | 0.1.0 – Jahreskalender | Im Test | Seite «Einstellungen» blieb leer, behoben |
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -68,7 +68,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 | Titelschrift Space Grotesk für die Stile Campus und Bühne: neues Paket, noch nicht freigegeben; bis dahin erscheint Inter | Offen |
 | `.github/dependabot.yml` kennt nur GitHub Actions, die Konfiguration nennt auch Composer, npm und Docker | Offen |
 | `docker/lokal.sh` (Blueprint, `[lokal]`): bisher nur `docker-lokal.ps1` | Offen |
-| Seite «Einstellungen» bleibt leer (#22), beim Prüfen gefunden, nicht vom Update verursacht | Offen |
+| Seite «Einstellungen» blieb leer (#22), beim Prüfen gefunden, nicht vom Update verursacht | Im Test |
 
 ### Sitzung 2026-12-24 – Offenes aus dem Konzept
 
