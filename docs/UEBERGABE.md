@@ -1,30 +1,33 @@
 # Übergabe an einen neuen Chat – EduKSX-Planner
 
-Stand: **2026-12-24** – Modul `planner` umgesetzt und in `main` (PR #8), kein Release.
+Stand: **2026-12-28** – Modul `planner` umgesetzt, erste Version 0.1.0.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Start nächster Chat (Übergabe 2026-12-24)
+## Start nächster Chat (Übergabe 2026-12-28)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende `KONZEPT-*.md`.
 
 **Stand Code und CI**
 
 - Das Modul liegt in `main`. Lokal läuft es als Container `eduksx-planner` (`docker-lokal.ps1`, DEPLOY.md).
-- Noch kein Release. Nächstes nur auf ausdrückliche Freigabe.
+- Version 0.1.0 ist das erste Release. Das nächste (0.2.0) nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check`; lokal testen mit `docker-lokal.ps1` (DEPLOY.md).
 
 **Offene Issues und ihr Status**
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #3 | 0.1.0 – Jahreskalender | Offen (`triage`) | DSFA bzw. Vorabkontrolle klären |
-| #4 | 0.1.0 – Jahreskalender | In Arbeit | Passkeys umgesetzt; Pflicht, OIDC und Notfallkonten offen |
-| #5 | 0.1.0 – Jahreskalender | Offen (`triage`) | Mandantentrennung in der Datenbank |
-| #6 | 0.1.0 – Jahreskalender | Im Test | Fristen umgesetzt; rechtliche Prüfung offen |
-| #7 | 0.1.0 – Jahreskalender | Offen (`triage`) | Stand des Ablaufs aus `flow` |
-| #14 | 0.1.0 – Jahreskalender | Im Test | Hilfe mit Bildern, nach Rolle |
+| #1 | 0.2.0 – Anmeldung und Datenschutz | Offen | Abgleich mit EduKSX-Architektur 0.4.0; Blueprint und Grundgerüst sind da, Testliste noch nicht abgehakt |
+| #3 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | DSFA bzw. Vorabkontrolle klären |
+| #4 | 0.2.0 – Anmeldung und Datenschutz | In Arbeit | Passkeys umgesetzt; Pflicht, OIDC und Notfallkonten offen |
+| #5 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Mandantentrennung in der Datenbank |
+| #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
+| #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
+| #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
+
+Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), dazu #2 und #9.
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
@@ -59,6 +62,11 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-28 – Version 0.1.0
+
+- #6 und #14 abgehakt und geschlossen, Offenes nach 0.2.0 verschoben, #20 für die rechtliche Prüfung der Löschfristen angelegt.
+- Offen: siehe Tabellen oben.
+
 ### Sitzung 2026-12-24 – Offenes aus dem Konzept
 
 - Hilfe mit Bildern (#14), Löschfristen und Konten löschen (#6), Passkeys (#4, erster Teil).
@@ -74,5 +82,6 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- Entscheid 2026-12-28: Erste Version 0.1.0; offene Issues kommen in 0.2.0.
 - Entscheid 2026-12-24: PL8 Checkliste am Termin, PL9 Daten nicht zur Weiternutzung freigegeben.
 - Entscheid 2026-12-24: `staffing` liegt im eigenen Repository EduKSX-Staffing (PL3), hier bleibt nur `planner` (PL7).

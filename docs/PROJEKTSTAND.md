@@ -1,6 +1,6 @@
 # EduKSX-Planner – Projektstand
 
-> Stand 2026-12-24: Modul `planner` erstmals vollständig umgesetzt und bereit zum Testen, in `main`, ohne Release.
+> Stand 2026-12-28: Modul `planner` erstmals vollständig umgesetzt, erste Version 0.1.0, noch nicht für den Echtbetrieb.
 > `staffing` liegt seit dem 24.12.2026 in EduKSX-Staffing.
 
 ## Umgesetzt
@@ -13,8 +13,8 @@
 | Ansichten | Übersicht, Zeitleiste, Jahr, Monat, Woche, Tag, Liste, Quartale, Filter | Im Test | PLN-F-05, 06 |
 | Weitergabe | ICS, Abo, API `planner-v1`, Ereignisse, Fristen anderer Module | Im Test | PLN-F-06, 07, 10, 14 |
 | Anmeldung | Passwort mit zweitem Faktor, Passkeys freiwillig | Im Test | G-05 |
-| Löschfristen | Konten löschen und wiederherstellen, Fristen je Tabelle, Löschregister | Im Test | G-04 |
-| Hilfe | nach Rolle gegliedert, mit Bildern hell und dunkel | Im Test | KONZEPT-MODULVORLAGE W5 |
+| Löschfristen | Konten löschen und wiederherstellen, Fristen je Tabelle, Löschregister | Erledigt | G-04 |
+| Hilfe | nach Rolle gegliedert, mit Bildern hell und dunkel | Erledigt | KONZEPT-MODULVORLAGE W5 |
 | Administration | Kataloge, Konten, Servicekonten, Einstellungen | Im Test | PLN-F-13 |
 | Betrieb | Docker-Image, `docker-lokal.ps1`, CI | Im Test | DEPLOY.md |
 
@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Passkey-Pflicht, OIDC und Notfallkonten | #4 | Offen |
 | Mandantentrennung in der Datenbank | #5 | Offen |
-| Löschfristen rechtlich prüfen | #6 | Offen |
+| Löschfristen rechtlich prüfen | #20 | Offen |
 | Stand des Ablaufs aus `flow` | #7 | Offen |
 | DSFA bzw. Vorabkontrolle | #3 | Offen |
 | Repository-Einstellungen anwenden (von Hand und mit Workflow «Einstellungen anwenden») | UEBERGABE.md | Erledigt |
