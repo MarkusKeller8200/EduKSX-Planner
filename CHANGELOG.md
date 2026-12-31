@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - PHP 8.6 statt 8.5 beim Bauen, im Betrieb und in den Prüfungen (#34).
+- Pakete mit Sicherheitskorrekturen eingespielt, dazu EduKSX-Core 0.14.0 (#42).
 - Titel erscheinen in den Stilen Campus und Bühne in der Schrift Space Grotesk, vom eigenen Server (#24).
 - Dependabot schlägt neue Stände auch für PHP-Pakete, npm und Docker vor (#25).
 
