@@ -26,6 +26,8 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
+| #42 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Sicherheitskorrekturen, EduKSX-Core 0.14.0, Vite+ 1.12.0 |
+| #43 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Neuerungen aus EduKSX-Core 0.14.0 übernehmen |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
 
