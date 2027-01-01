@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use EduKSX\Core\Auth\PasskeyFailed;
 use EduKSX\Core\Auth\Passkeys;
+use EduKSX\Core\OrganizationContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -37,6 +38,7 @@ class PasskeyController extends Controller
         try {
             Passkeys::login($request, (string) $data['response'], function (string $id) use (&$user): bool {
                 $user = User::query()->find($id);
+                OrganizationContext::set($user?->organization_id);   // der Core schreibt sie in den Protokolleintrag
 
                 return $user !== null && $user->isActive() && $user->hasTwoFactor();
             });

@@ -7,9 +7,12 @@ use App\Models\CalendarSubscription;
 use App\Models\User;
 use App\Support\Organization;
 use EduKSX\Core\Erasure\ErasureRegister;
+use EduKSX\Core\Service\ServiceAccountResponsibleLost;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Page;
 use Tests\TestCase;
 
@@ -39,7 +42,7 @@ final class AccountErasureTest extends TestCase
         $user = $this->signIn('editor');
         $event = CalendarEvent::factory()->create();
         $this->post('/abos', ['name' => 'Handy'])->assertSessionHasNoErrors();
-        DB::table('service_accounts')->insert(['id' => $user->id, 'organization_id' => $user->organization_id, 'name' => 'Test', 'purpose' => 'Test', 'responsible_user_id' => $user->id, 'scopes' => '[]', 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('service_accounts')->insert(['id' => (string) Str::uuid7(), 'organization_id' => $user->organization_id, 'name' => 'Test', 'purpose' => 'Test', 'responsible_user_id' => $user->id, 'scopes' => '[]', 'created_at' => now(), 'updated_at' => now()]);
         $this->assertSame($user->id, $event->getAttribute('created_by_id'));
         $user->delete();
 
@@ -72,6 +75,29 @@ final class AccountErasureTest extends TestCase
         $this->assertTrue(ErasureRegister::enabled());
         $this->assertNotSame([], glob($path.'/*'));
         File::deleteDirectory($path);
+    }
+
+    public function test_service_account_without_responsible_person_is_reported(): void
+    {
+        $user = $this->signIn();
+        $this->post('/admin/servicekonten', ['name' => 'Ablauf-Modul', 'purpose' => 'Fristen melden', 'scopes' => ['planner:calendar.read']])->assertSessionHasNoErrors();
+        $account = (string) DB::table('service_accounts')->value('id');
+        $this->signIn();
+        $this->get('/admin/servicekonten')->assertInertia(fn (Page $page) => $page->where('accounts.0.without_responsible', false));
+
+        Event::fake([ServiceAccountResponsibleLost::class]);
+        $this->delete("/admin/benutzer/{$user->id}")->assertSessionHasNoErrors();
+        $this->delete("/admin/benutzer/{$user->id}/endgueltig")->assertSessionHasNoErrors();
+
+        Event::assertDispatched(ServiceAccountResponsibleLost::class, fn (ServiceAccountResponsibleLost $event): bool => $event->serviceAccountId === $account);
+        $this->assertDatabaseHas('service_account_audit', ['service_account_id' => $account, 'action' => 'service.responsible_deleted']);
+        $this->artisan('planner:aufraeumen');
+        $this->assertNoReference($user->id);
+        $this->assertContains('service_accounts', (array) config('eduksx.system.checks'));
+        $this->get('/admin/servicekonten')->assertInertia(fn (Page $page) => $page->where('accounts.0.active', true)->where('accounts.0.without_responsible', true));
+
+        $this->put("/admin/servicekonten/{$account}", ['active' => false])->assertSessionHasNoErrors();
+        $this->get('/admin/servicekonten')->assertInertia(fn (Page $page) => $page->where('accounts.0.without_responsible', false));
     }
 
     public function test_other_organization_is_out_of_reach(): void
