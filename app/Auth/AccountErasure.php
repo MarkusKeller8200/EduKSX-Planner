@@ -30,11 +30,10 @@ final class AccountErasure
                     DB::table($table)->where($column, $id)->update([$column => null]);
                 }
             }
-            DB::table('service_accounts')->where('responsible_user_id', $id)->update(['responsible_user_id' => null]);
             // Die Historie hält auch «angelegt von» und «geändert von» als Wert fest
             DB::update('update data_changes set changes = cast(replace(cast(changes as text), ?, ?) as json) where cast(changes as text) like ?', ['"'.$id.'"', 'null', '%'.$id.'%']);
             DataChanges::forget($id);
-            SecurityLog::forget($id);   // samt Passkeys (Core)
+            SecurityLog::forget($id);   // samt Passkeys und Servicekonten, für die das Konto verantwortlich war (Core)
         });
     }
 }

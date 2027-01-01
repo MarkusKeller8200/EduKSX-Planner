@@ -1,5 +1,6 @@
 import { router, useForm } from '@inertiajs/react';
 import {
+    Alert,
     Badge,
     Button,
     Card,
@@ -36,6 +37,7 @@ type Account = {
     name: string;
     purpose: string;
     active: boolean;
+    without_responsible: boolean;
     scopes: string[];
     tokens: Token[];
 };
@@ -108,6 +110,20 @@ export default function ServiceAccounts({
                             }
                         />
                         <CardContent className="flex flex-col gap-4 text-sm">
+                            {account.without_responsible ? (
+                                <Alert
+                                    variant="warning"
+                                    title="Keine verantwortliche Person"
+                                >
+                                    Das Konto der Person, die dieses
+                                    Servicekonto angelegt hat, ist gelöscht. Der
+                                    Zugang funktioniert weiter. Wird er nicht
+                                    mehr gebraucht, das Servicekonto sperren;
+                                    sonst ein neues anlegen, dessen Token im
+                                    anderen Modul eintragen und dieses danach
+                                    sperren.
+                                </Alert>
+                            ) : null}
                             <ul
                                 className="flex flex-wrap gap-1"
                                 aria-label="Rechte"

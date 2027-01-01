@@ -26,7 +26,7 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
-| #43 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Neuerungen aus EduKSX-Core 0.14.0 übernehmen |
+| #43 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Neuerungen aus EduKSX-Core 0.14.0 übernehmen |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
 
@@ -57,6 +57,8 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Labe
 - Dependabot schreibt `composer.lock` mit einem älteren Composer; der im Image meldet danach «lock file is not up to date». Harmlos,
   beheben mit `composer update --lock` (Composer ab 2.11, ändert keine Pakete).
 - Vite+: `vite-plus` und das Kernpaket (`vite` in `dependencies` und `overrides`) immer zusammen anheben, Dependabot hebt nur das erste an.
+- `assertAccessManifestConforms()` aus EduKSX-Core gilt nur für das Berechtigungsmanifest nach Schema 2. Der Planner hat noch die bisherige
+  Form; den Test erst mit der Umstellung ergänzen (#43).
 - Neue Seiten gehören in `resources/js/lib/nav.tsx`, sonst schlägt `SitemapTest` fehl.
 
 **Arbeitsregeln** (siehe AGENTS.md)

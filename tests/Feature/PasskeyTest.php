@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Closure;
 use Database\Factories\UserFactory;
 use EduKSX\Core\Auth\Passkeys;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Page;
 use Tests\TestCase;
 
-/** Passkeys (KONZEPT-ANMELDUNG §3a): Schranken des Moduls; die Prüfung der Signatur testet eduksx/core. */
+/** Passkeys (KONZEPT-ANMELDUNG §3a): Schranken des Moduls, Protokoll; Sonderfälle der Signatur testet eduksx/core. */
 final class PasskeyTest extends TestCase
 {
     use RefreshDatabase;
@@ -27,6 +28,21 @@ final class PasskeyTest extends TestCase
 
         config(['eduksx.auth.local' => false]);
         $this->postJson('/anmelden/passkey/optionen')->assertNotFound();
+    }
+
+    public function test_log_entries_name_the_organization(): void
+    {
+        $user = User::factory()->withTwoFactor()->create();
+        $sign = $this->device($user);
+        $this->post('/anmelden/passkey', ['response' => $sign($this->postJson('/anmelden/passkey/optionen')->json('challenge'))])->assertSessionHasNoErrors();
+        $this->assertAuthenticatedAs($user);
+        $this->assertDatabaseHas('security_events', ['action' => 'login.succeeded', 'organization_id' => $user->organization_id]);
+        $this->post('/abmelden');
+
+        $user->refresh()->forceFill(['disabled_at' => now()])->save();
+        $this->post('/anmelden/passkey', ['response' => $sign($this->postJson('/anmelden/passkey/optionen')->json('challenge'))])->assertSessionHasErrors('passkey');
+        $this->assertGuest();
+        $this->assertDatabaseHas('security_events', ['action' => 'login.failed', 'organization_id' => $user->organization_id]);
     }
 
     public function test_attempts_are_limited(): void
@@ -60,6 +76,34 @@ final class PasskeyTest extends TestCase
 
         $this->post("/admin/benutzer/{$other->id}/zuruecksetzen")->assertSessionHasNoErrors();
         $this->assertSame(0, Passkeys::count($other->id), 'Zurücksetzen entfernt auch die Passkeys');
+    }
+
+    /**
+     * Gerät mit erfundenem Schlüssel (ES256), das eine Anmeldung unterschreibt
+     *
+     * @return Closure(string): string Aufgabe des Servers → Antwort des Browsers
+     */
+    private function device(User $user): Closure
+    {
+        $b64 = fn (string $bytes): string => rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
+        $key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+        $this->assertNotFalse($key);
+        $point = openssl_pkey_get_details($key)['ec'] ?? [];
+        $cose = "\xa5\x01\x02\x03\x26\x20\x01\x21\x58\x20".str_pad($point['x'], 32, "\0", STR_PAD_LEFT)."\x22\x58\x20".str_pad($point['y'], 32, "\0", STR_PAD_LEFT);
+        [$credential, $handle] = [$b64(random_bytes(32)), $b64(random_bytes(32))];
+        DB::table(Passkeys::TABLE)->where('id', $this->passkey($user))->update(['credential_id' => $credential, 'user_handle' => $handle, 'public_key' => $b64($cose)]);
+        $counter = 0;
+
+        return function (string $challenge) use ($b64, $key, $credential, $handle, &$counter): string {
+            $url = (string) config('app.url');
+            $client = json_encode(['type' => 'webauthn.get', 'challenge' => $challenge, 'origin' => $url, 'crossOrigin' => false], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+            $data = hash('sha256', (string) parse_url($url, PHP_URL_HOST), true)."\x05".pack('N', ++$counter);
+            openssl_sign($data.hash('sha256', $client, true), $signature, $key, OPENSSL_ALGO_SHA256);
+
+            return json_encode(['id' => $credential, 'rawId' => $credential, 'type' => 'public-key', 'clientExtensionResults' => (object) [], 'response' => [
+                'clientDataJSON' => $b64($client), 'authenticatorData' => $b64($data), 'signature' => $b64($signature), 'userHandle' => $handle,
+            ]], JSON_THROW_ON_ERROR);
+        };
     }
 
     private function passkey(User $user): string

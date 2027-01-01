@@ -6,6 +6,7 @@ use App\Calendar\CalendarReader;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Organization;
+use EduKSX\Core\Access\AccountReferences;
 use EduKSX\Core\Service\ServiceAccount;
 use EduKSX\Core\Service\ServiceAccounts;
 use EduKSX\Core\Service\ServiceAccountToken;
@@ -24,7 +25,10 @@ class ServiceAccountController extends Controller
     {
         return Inertia::render('admin/service-accounts', [
             'accounts' => $this->accounts->visibleFor($this->user($request))->where('organization_id', Organization::id())->with('tokens')->orderBy('name')->get()->map(fn (ServiceAccount $a): array => [
-                'id' => $a->id, 'name' => $a->name, 'purpose' => $a->purpose, 'active' => $a->status === 'active', 'scopes' => $a->scopes,
+                'id' => $a->id, 'name' => $a->name, 'purpose' => $a->purpose, 'active' => $a->status === 'active',
+                // gleiche Regel wie die Systemprüfung «service_accounts» des Core
+                'without_responsible' => $a->status === 'active' && ($a->responsible_user_id === null || AccountReferences::isForgotten($a->responsible_user_id)),
+                'scopes' => $a->scopes,
                 'tokens' => $a->tokens->whereNull('revoked_at')->map(fn (ServiceAccountToken $t): array => [
                     'id' => $t->id, 'name' => $t->name, 'prefix' => $t->prefix, 'expires_on' => CalendarReader::localDate($t->expires_at), 'expired' => $t->expires_at->isPast(), 'last_used_on' => CalendarReader::localDate($t->last_used_at),
                 ])->values()->all(),
