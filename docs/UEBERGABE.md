@@ -26,14 +26,13 @@ danach wird er geschlossen.
 | #7 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Stand des Ablaufs aus `flow` |
 | #10 | 0.2.0 – Anmeldung und Datenschutz | Offen | Fremdkomponenten prüfen (monatlich, automatisch) |
 | #20 | 0.2.0 – Anmeldung und Datenschutz | Offen (`triage`) | Löschfristen rechtlich prüfen (Folge aus #6) |
-| #43 | 0.2.0 – Anmeldung und Datenschutz | Im Test | Neuerungen aus EduKSX-Core 0.14.0 übernehmen |
 
 Mit 0.1.0 geschlossen: #6 (Löschfristen) und #14 (Hilfe mit Bildern), #22 (Seite «Einstellungen»), dazu #2 und #9.
 
 Für 0.2.0 bereits geschlossen: #24 (Titelschrift Space Grotesk), #25 (Dependabot für alle Pakete) und #26 (`docker/lokal.sh`), alle
 getestet am 28.12.2026, #26 unter Windows mit erhaltenen Daten.
 Ebenfalls geschlossen: #34 (PHP 8.6), von Projektverantwortliche:r am 31.12.2026 getestet.
-Ebenso #42 (Sicherheitskorrekturen, EduKSX-Core 0.14.0), am 01.01.2027 getestet.
+Ebenso #42 (Sicherheitskorrekturen, EduKSX-Core 0.14.0) und #43 (Neuerungen daraus), am 01.01.2027 getestet.
 
 Schliessen erst nach «getestet ok» bzw. abgehakter Testliste, ohne Status-Label und mit Versions-Meilenstein.
 
